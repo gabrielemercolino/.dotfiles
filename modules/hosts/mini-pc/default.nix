@@ -23,7 +23,7 @@ in
     theme = "roathe-dark";
 
     nixos =
-      { pkgs, config, user, ... }:
+      { pkgs, ... }:
       {
         imports = with nixos; [
           ./_hardware-configuration.nix
@@ -33,7 +33,6 @@ in
           cli
           apps
           services
-          preservation
         ];
 
         # has specific optimisations for this pc
@@ -45,27 +44,15 @@ in
         users.defaultUserShell = pkgs.zsh;
         programs.zsh.enable = true;
 
-        # /etc/shadow is on the tmpfs root and starts empty at every boot, so
-        # the password cannot live in mutable state. The hash comes from sops,
-        # which installs neededForUsers secrets in /run/secrets-for-users from
-        # the activation script, before users are created; mutableUsers=false
-        # makes activation rewrite the entry instead of keeping the stale one.
-        users.mutableUsers = false;
-        users.users.${user.name}.hashedPasswordFile = config.sops.secrets."user/password".path;
-        sops.secrets."user/password".neededForUsers = true;
-        # /home is not mounted yet when users are created, but /persistent is
-        sops.age.keyFile = "/persistent/sops/age/keys.txt";
-
+        # /etc/shadow, the sops key path and the journal cap live in the
+        # preservation module
         gab = {
           preservation = {
-            enable = true;
-
             directories = [
               "/var/lib/docker"
               "/var/lib/tailscale"
               "/var/lib/bluetooth"
               "/var/lib/sddm"
-              "/var/log/journal"
             ];
           };
 
@@ -154,9 +141,9 @@ in
         home.packages = with self.packages.${host.system}; [ cisco-packet-tracer ];
 
         # the age key sits on the persistent volume: system activation reads it
-        # before /home exists, and home-manager plus the sops CLI look here
+        # before /home exists, and home-manager reads the same path for its
+        # own secrets (the CLI needs SOPS_AGE_KEY_FILE on this host)
         sops.age.keyFile = "/persistent/sops/age/keys.txt";
-        home.sessionVariables.SOPS_AGE_KEY_FILE = "/persistent/sops/age/keys.txt";
 
         programs.git = {
           enable = true;
