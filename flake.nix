@@ -80,6 +80,12 @@
     # no inputs of its own: nothing to follow
     preservation.url = "github:nix-community/preservation";
 
+    # clean installs only: a host opts in by importing ./_disko.nix
+    disko = {
+      url = "github:nix-community/disko/44761d4f745b95e037458a0e57133c5700c8e320";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix-cachyos-kernel = {
       url = "github:xddxdd/nix-cachyos-kernel/release";
       inputs.flake-parts.follows = "flake-parts";

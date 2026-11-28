@@ -78,6 +78,15 @@ in
           login.sddm.enable = true;
         };
 
+        # root is tmpfs, everything else lives on /persistent
+        gab.preservation = {
+          directories = [
+            "/var/lib/docker"
+            "/var/lib/tailscale"
+            "/var/lib/sddm"
+          ];
+        };
+
         services = {
           xserver.excludePackages = [ pkgs.xterm ];
 
@@ -129,6 +138,9 @@ in
             inherit (user) name email;
           };
         };
+
+        # root is tmpfs: the age key lives on the persistent volume
+        sops.age.keyFile = "/persistent/sops/age/keys.txt";
 
         sops.secrets = {
           "ssh/priv".path = "/home/${user.name}/.ssh/id_ed25519";
