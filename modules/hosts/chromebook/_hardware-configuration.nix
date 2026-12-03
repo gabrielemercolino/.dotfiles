@@ -23,6 +23,11 @@
     initrd.kernelModules = [ ];
     kernelModules = [ "kvm-intel" ];
     extraModulePackages = [ ];
+
+    # GLK does not load HuC with the default enable_guc=-1 (auto is gen11+);
+    # 2 = HuC only, GuC submission is unsupported on gen9
+    kernelParams = [ "i915.enable_guc=2" ];
+
     zswap = {
       enable = true;
       compressor = "zstd";

@@ -37,7 +37,14 @@ in
           services
         ];
 
-        hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
+        # Gemini Lake (N5030): no AVX2, so x86_64-v2 is the highest usable arch
+        boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-x86_64-v2;
+
+        hardware.graphics.extraPackages = [
+          pkgs.intel-media-driver
+          pkgs.libvdpau-va-gl
+        ];
+        hardware.graphics.extraPackages32 = [ pkgs.pkgsi686Linux.intel-media-driver ];
 
         # use zsh
         users.defaultUserShell = pkgs.zsh;
@@ -100,6 +107,8 @@ in
         environment.systemPackages = [
           pkgs.moonlight-qt
           pkgs.wireshark
+          pkgs.intel-gpu-tools
+          pkgs.libva-utils
         ];
       };
 
