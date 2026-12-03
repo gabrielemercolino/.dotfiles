@@ -4,7 +4,12 @@
     core.imports = [ self.modules.homeManager.sops ];
 
     sops =
-      { lib, host, user, ... }:
+      {
+        lib,
+        host,
+        user,
+        ...
+      }:
       {
         imports = [ inputs.sops-nix.homeManagerModules.sops ];
 

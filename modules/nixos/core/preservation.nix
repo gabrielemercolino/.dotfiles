@@ -1,4 +1,9 @@
-{ self, inputs, lib, ... }:
+{
+  self,
+  inputs,
+  lib,
+  ...
+}:
 let
   inherit (lib)
     mkIf
@@ -26,24 +31,23 @@ in
         cfg = config.gab.preservation;
 
         # state every NixOS install needs to keep its identity across boots
-        baseDirectories =
-          [
-            {
-              directory = "/var/lib/nixos";
-              inInitrd = true;
-            }
-            # /tmp on disk, not in RAM.
-            {
-              directory = "/tmp";
-              mode = "1777";
-            }
-            # without it a boot that fails before the shutdown writes nothing;
-            # hosts that already keep /var/log on its own subvolume don't need it
-            "/etc/ssh"
-            "/etc/NetworkManager/system-connections"
-            "/var/lib/NetworkManager"
-          ]
-          ++ optional (!(config.fileSystems ? "/var/log")) "/var/log/journal";
+        baseDirectories = [
+          {
+            directory = "/var/lib/nixos";
+            inInitrd = true;
+          }
+          # /tmp on disk, not in RAM.
+          {
+            directory = "/tmp";
+            mode = "1777";
+          }
+          # without it a boot that fails before the shutdown writes nothing;
+          # hosts that already keep /var/log on its own subvolume don't need it
+          "/etc/ssh"
+          "/etc/NetworkManager/system-connections"
+          "/var/lib/NetworkManager"
+        ]
+        ++ optional (!(config.fileSystems ? "/var/log")) "/var/log/journal";
 
         baseFiles = [
           {
