@@ -91,11 +91,6 @@
       inputs.flake-parts.follows = "flake-parts";
     };
 
-    deepseek-harness = {
-      url = "github:moraxyc/deepseek-harness.nix";
-      inputs.flake-parts.follows = "flake-parts";
-    };
-
     playit-nixos-module = {
       url = "github:pedorich-n/playit-nixos-module";
       inputs.flake-parts.follows = "flake-parts";
@@ -113,14 +108,12 @@
 
   nixConfig = {
     extra-substituters = [
-      "https://deepseek-harness-nix.cachix.org"
       "https://playit-nixos-module.cachix.org"
       "https://cache.lantian.pub/lantian"
       "https://hyprland.cachix.org"
       "https://umbriel.cachix.org"
     ];
     extra-trusted-public-keys = [
-      "deepseek-harness-nix.cachix.org-1:5NrkwLN9veNMhiINtU5ZeV4isXFhFsOwn6Ms7J1M+TA="
       "playit-nixos-module.cachix.org-1:22hBXWXBbd/7o1cOnh+p0hpFUVk9lPdRLX3p5YSfRz4="
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
