@@ -39,9 +39,11 @@
               BaselineExceptions = true;
             };
 
+            # Extensions come only from `extensions.packages`.
+            # Do not set "blocked"
             ExtensionSettings = {
               "*" = {
-                installation_mode = "force_installed";
+                installation_mode = "allowed";
                 temporarily_allow_weak_signatures = false;
                 private_browsing = true;
               };
@@ -55,6 +57,7 @@
             };
 
             HardwareAcceleration = true;
+            InstallAddonsPermission.Default = false;
             ManualAppUpdateOnly = true;
             NoDefaultBookmarks = lib.mkDefault true;
             OfferToSaveLogins = false;
