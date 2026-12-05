@@ -29,6 +29,13 @@ in
       { config, user, ... }:
       let
         cfg = config.gab.preservation;
+        ageKeyFile = "/persistent/sops/age/keys.txt";
+        sharedAgeKey = (config.home-manager.users.${user.name}.sops.age.keyFile or null) == ageKeyFile;
+        ageKeyPermissions = [
+          "z /persistent/sops 0755 root root -"
+          "z /persistent/sops/age 0755 root root -"
+          "z ${ageKeyFile} 0600 ${user.name} ${config.users.users.${user.name}.group} -"
+        ];
 
         # state every NixOS install needs to keep its identity across boots
         baseDirectories = [
@@ -94,9 +101,16 @@ in
           users.users.${user.name}.hashedPasswordFile = config.sops.secrets."user/password".path;
           sops.secrets."user/password".neededForUsers = true;
 
-          # activation only sees /, /nix and /persistent: a key in /home is too
-          # late. hosts override the same path for home-manager and the CLI.
-          sops.age.keyFile = "/persistent/sops/age/keys.txt";
+          # SOPS needs this key before users and /home are available.
+          sops.age.keyFile = ageKeyFile;
+
+          # The live installer writes the key as root. Fix ownership after
+          # creating users and before Home Manager starts.
+          system.activationScripts.persistentAgeKey = mkIf sharedAgeKey (
+            lib.stringAfter [ "users" ] ''
+              ${config.systemd.package}/bin/systemd-tmpfiles --create --inline ${lib.escapeShellArgs ageKeyPermissions}
+            ''
+          );
 
           # /etc/machine-id is bind-mounted from the persistent volume, so the
           # unit that saves an initrd-generated transient id has nothing to do
