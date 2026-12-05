@@ -4,25 +4,19 @@ These are my dotfiles for NixOS
 
 ## Installation
 
-Also, if you decide to clone the repo in a different location as `~/.dotfiles`
-you have to follow the manual installation method
+For clean installations, boot a NixOS live ISO in UEFI mode and run
+`./install.sh` from the checkout. Have the host's age key file available.
+The installer verifies the key and asks for confirmation before touching disks.
+
+- **Chromebook:** erases and repartitions the selected eMMC.
+- **Mini-PC:** installs onto the existing `NIXOS_ROOT` and `NIXOS_BOOT`
+  filesystems without formatting or changing the partition table.
+
+Use `./install.sh --test` to simulate the flow without accessing the key or disks.
+
+To apply this configuration to an existing NixOS installation manually:
 
 ```sh
-nix shell nixpkgs#git    # ensure you have git
-cd
-git clone git@github.com:gabrielemercolino/.dotfiles.git
-cd .dotfiles/
-./install.sh
-```
-
-Or manually, after cloning and cd into it
-
-```sh
-# you could also copy the already existing hardware config with
-# cp /etc/nixos/hardware-configuration.nix ./modules/hosts/mini-pc/_hardware-configuration.nix
-sudo nixos-generate-config --show-hardware-config > ./modules/hosts/mini-pc/_hardware-configuration.nix
-
-# you need to check what profiles exist
 sudo nixos-rebuild switch --flake .#mini-pc
 ```
 
