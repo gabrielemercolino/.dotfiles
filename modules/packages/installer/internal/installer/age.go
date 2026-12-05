@@ -10,7 +10,9 @@ import (
 	"strings"
 )
 
-func readKey(path string) ([]byte, error) {
+type ageKey []byte
+
+func readKey(path string) (ageKey, error) {
 	info, err := os.Stat(path)
 	if err != nil {
 		return nil, fmt.Errorf("age key: %w", err)
@@ -34,7 +36,7 @@ func readKey(path string) ([]byte, error) {
 	return key, nil
 }
 
-func checkKey(ctx context.Context, key []byte, secret string) error {
+func (key ageKey) verify(ctx context.Context, secret string) error {
 	cmd := exec.CommandContext(ctx, "sops", "decrypt", secret)
 	// Pass the identity over stdin, not via argv, an environment value, or a
 	// temporary file. Ignore the caller's SOPS overrides and default key files.
@@ -66,7 +68,7 @@ if [ -e "$1" ] && [ ! -f "$1" ]; then
 fi
 `
 
-func (p *Plan) hasDifferentKey(ctx context.Context) (bool, error) {
+func (key ageKey) differsFromDestination(ctx context.Context) (bool, error) {
 	script := keyGuard + `
 if [ ! -e "$1" ]; then
   printf '%s\n' missing
@@ -78,7 +80,7 @@ else
 fi
 `
 	cmd := exec.CommandContext(ctx, "sudo", "-n", "--", "sh", "-c", script, "installer-key", mountRoot+keyFile)
-	cmd.Stdin = bytes.NewReader(p.key)
+	cmd.Stdin = bytes.NewReader(key)
 	out, err := cmd.Output()
 	if err != nil {
 		return false, keyCommandError("inspect the destination key", err)
@@ -93,7 +95,7 @@ fi
 	}
 }
 
-func (p *Plan) copyKey(ctx context.Context, replace bool) error {
+func (key ageKey) install(ctx context.Context, replace bool) error {
 	script := keyGuard + `
 umask 077
 dir=${1%/*}
@@ -116,7 +118,7 @@ fi
 		permission = "yes"
 	}
 	cmd := exec.CommandContext(ctx, "sudo", "-n", "--", "sh", "-c", script, "installer-key", mountRoot+keyFile, permission)
-	cmd.Stdin = bytes.NewReader(p.key)
+	cmd.Stdin = bytes.NewReader(key)
 	if _, err := cmd.Output(); err != nil {
 		return keyCommandError("install the supplied age key", err)
 	}

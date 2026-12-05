@@ -34,23 +34,24 @@ func TestDiskMountTable(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	m, err := liveISO(mounts)
+	m, err := mounts.liveISO()
 	if err != nil || m.majorMinor != "253:0" || m.source != "/dev/mapper/ventoy" {
 		t.Fatalf("liveISO = %+v, %v", m, err)
 	}
 	if mounts[1].root != "/@some subvolume" || !atOrBelow(mounts[1].point, "/mnt") || atOrBelow(mounts[2].point, "/mnt") {
 		t.Fatalf("unexpected mount parsing: %+v", mounts)
 	}
-	if _, err := exactDiskMount(mounts, "/mnt"); err == nil {
+	if _, err := mounts.exact("/mnt"); err == nil {
 		t.Error("missing exact mount accepted")
 	}
-	if _, err := liveISO(append(mounts, m)); err == nil {
+	if _, err := append(mounts, m).liveISO(); err == nil {
 		t.Error("stacked /iso mount accepted")
 	}
-	if _, err := liveISO(mounts[1:]); err == nil {
+	if _, err := mounts[1:].liveISO(); err == nil {
 		t.Error("missing /iso mount accepted")
 	}
-	if _, err := liveISO([]diskMount{{point: "/iso", fsType: "tmpfs", root: "/"}}); err == nil {
+	tmpfs := mountTable{{point: "/iso", fsType: "tmpfs", root: "/"}}
+	if _, err := tmpfs.liveISO(); err == nil {
 		t.Error("non-ISO /iso mount accepted")
 	}
 	if _, err := parseDiskMounts(data + "invalid\n"); err == nil {
@@ -59,21 +60,21 @@ func TestDiskMountTable(t *testing.T) {
 }
 
 func TestExistingFilesystemLabels(t *testing.T) {
-	d := &lsblkDisk{Name: "/dev/nvme0n1p1", MajorMinor: "259:1", Label: "NIXOS_BOOT", FSType: "vfat", UUID: "1234-ABCD"}
-	other := &lsblkDisk{Name: "/dev/sda1", MajorMinor: "8:1", Label: "NIXOS_ROOT", FSType: "btrfs", UUID: "1234"}
-	byNumber := map[string]*lsblkDisk{d.MajorMinor: d, other.MajorMinor: other}
-	if err := checkInstallLabel("NIXOS_BOOT", d, byNumber); err != nil {
+	d := &lsblkDisk{Name: "/dev/nvme0n1p1", MajorMinor: "259:1", Label: "MY_EFI", FSType: "vfat", UUID: "1234-ABCD"}
+	other := &lsblkDisk{Name: "/dev/sda1", MajorMinor: "8:1", Label: "MY_DATA", FSType: "btrfs", UUID: "1234"}
+	inventory := diskInventory{byNumber: map[string]*lsblkDisk{d.MajorMinor: d, other.MajorMinor: other}}
+	if err := inventory.checkLabel("MY_EFI", "vfat", d); err != nil {
 		t.Fatal(err)
 	}
-	if err := checkInstallLabel("NIXOS_ROOT", other, byNumber); err != nil {
+	if err := inventory.checkLabel("MY_DATA", "btrfs", other); err != nil {
 		t.Fatal(err)
 	}
-	other.Label = "NIXOS_BOOT"
-	if err := checkInstallLabel("NIXOS_BOOT", d, byNumber); err == nil || !strings.Contains(err.Error(), "duplicate") {
+	other.Label = "MY_EFI"
+	if err := inventory.checkLabel("MY_EFI", "vfat", d); err == nil || !strings.Contains(err.Error(), "duplicate") {
 		t.Fatalf("duplicate label check: %v", err)
 	}
 	d.FSType = "btrfs"
-	if err := checkInstallLabel("NIXOS_BOOT", d, byNumber); err == nil || !strings.Contains(err.Error(), "vfat") {
+	if err := inventory.checkLabel("MY_EFI", "vfat", d); err == nil || !strings.Contains(err.Error(), "vfat") {
 		t.Fatalf("filesystem type check: %v", err)
 	}
 }

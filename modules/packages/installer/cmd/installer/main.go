@@ -6,31 +6,40 @@ import (
 	"fmt"
 	"os"
 
-	tea "github.com/charmbracelet/bubbletea"
+	"dotfiles/installer/internal/installer"
+	"dotfiles/installer/internal/tui"
 )
 
-func main() {
+func main() { os.Exit(run()) }
+
+func run() int {
 	test := flag.Bool("test", false, "simulate the installation without running commands")
 	flakeDir := flag.String("flake-dir", ".", "path to the dotfiles checkout")
 	flag.Parse()
 	if flag.NArg() != 0 {
 		flag.Usage()
-		os.Exit(2)
+		return 2
 	}
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
-	m := newModel()
-	m.test, m.ctx, m.flakeDir = *test, ctx, *flakeDir
-	result, err := tea.NewProgram(m, tea.WithAltScreen()).Run()
+	var catalog *installer.Catalog
+	if !*test {
+		var err error
+		catalog, err = installer.LoadCatalog(ctx, *flakeDir)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			return 1
+		}
+	}
+	failed, err := tui.Run(ctx, catalog)
 	if err != nil {
-		cancel()
 		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
+		return 1
 	}
-	if result.(model).failed {
-		cancel()
-		os.Exit(1)
+	if failed {
+		return 1
 	}
+	return 0
 }

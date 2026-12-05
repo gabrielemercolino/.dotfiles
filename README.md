@@ -6,13 +6,13 @@ These are my dotfiles for NixOS
 
 For clean installations, boot a NixOS live ISO in UEFI mode and run
 `./install.sh` from the checkout. Have the host's age key file available.
-The installer verifies the key and asks for confirmation before touching disks.
 
-- **Chromebook:** erases and repartitions the selected eMMC.
-- **Mini-PC:** installs onto the existing `NIXOS_ROOT` and `NIXOS_BOOT`
-  filesystems without formatting or changing the partition table.
+- **Chromebook:** erases and repartitions its eMMC.
+- **Mini-PC:** reformats only `NIXOS_ROOT` and `NIXOS_BOOT`, erasing `/home`
+  and `/persistent` too. The partition table, Windows and its separate EFI
+  partition are untouched. `NIXOS_BOOT` must not be a shared EFI partition.
 
-Use `./install.sh --test` to simulate the flow without accessing the key or disks.
+Use `./install.sh --test` to simulate both confirmation steps without accessing the key or disks.
 
 To apply this configuration to an existing NixOS installation manually:
 

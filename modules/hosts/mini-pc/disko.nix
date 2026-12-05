@@ -15,8 +15,8 @@
         ];
       };
 
-      # Dual boot: require the existing NixOS filesystem labels, without a fallback.
-      # Windows and its separate EFI partition are not managed by Disko.
+      # Dual boot: install.sh reformats only these existing, labeled partitions.
+      # Disko must not wipe the disk or touch Windows and its separate EFI partition.
       disk = {
         boot = {
           type = "disk";

@@ -1,4 +1,4 @@
-package main
+package tui
 
 import (
 	"context"
@@ -26,23 +26,23 @@ type installed struct{ err error }
 
 func (m model) prepareLive() (tea.Model, tea.Cmd) {
 	m.log = []string{"→ Running preflight checks…"}
-	repo, host, path := m.flakeDir, hosts[m.selected].name, m.keyPath.Value()
+	host, path := m.form.profile().Name, m.form.keyPath.Value()
 	return m.startJob(func(ctx context.Context, log func(string)) tea.Msg {
-		plan, err := installer.Prepare(ctx, repo, host, path, log)
+		plan, err := m.catalog.Prepare(ctx, host, path, log)
 		return prepared{plan: plan, err: err}
 	})
 }
 
-func (m model) mountLive(confirmation string) (tea.Model, tea.Cmd) {
+func (m model) mountLive(review, confirmation string) (tea.Model, tea.Cmd) {
 	return m.startJob(func(ctx context.Context, log func(string)) tea.Msg {
-		replace, err := m.plan.Mount(ctx, confirmation, log)
+		replace, err := m.dialog.plan.Mount(ctx, review, confirmation, log)
 		return mounted{replaceKey: replace, err: err}
 	})
 }
 
 func (m model) installLive(replaceKey bool) (tea.Model, tea.Cmd) {
 	return m.startJob(func(ctx context.Context, log func(string)) tea.Msg {
-		return installed{err: m.plan.Install(ctx, replaceKey, log)}
+		return installed{err: m.dialog.plan.Install(ctx, replaceKey, log)}
 	})
 }
 
@@ -59,7 +59,9 @@ func (m model) startJob(run func(context.Context, func(string)) tea.Msg) (tea.Mo
 				case <-ctx.Done():
 				}
 			}
-			send(run(ctx, func(line string) { send(liveLog(line)) }))
+			log := func(line string) { send(liveLog(line)) }
+			result := run(ctx, log)
+			send(result)
 		}()
 		return <-events
 	}
@@ -75,14 +77,10 @@ func (m model) updateLive(msg tea.Msg) (tea.Model, tea.Cmd) {
 		if msg.err != nil {
 			m.addLog("! " + msg.err.Error())
 			m.phase = options
-			return m.focusPath(true)
+			cmd := m.form.focusKey(true)
+			return m, cmd
 		}
-		m.plan = msg.plan
-		for _, line := range m.plan.Summary {
-			m.addLog(line)
-		}
-		m.addLog("Waiting for disk confirmation.")
-		return m.promptConfirmation(confirming)
+		return m.reviewPlan(msg.plan)
 	case mounted:
 		if msg.err != nil {
 			return m.finishLive(msg.err)
@@ -110,7 +108,7 @@ func (m *model) addLog(line string) {
 func (m model) finishLive(err error) (tea.Model, tea.Cmd) {
 	m.phase = finished
 	m.failed = err != nil
-	m.plan = nil
+	m.dialog.clear()
 	if err != nil {
 		m.addLog("! " + err.Error())
 		m.addLog("Installation stopped. Check the target mounts before retrying.")
