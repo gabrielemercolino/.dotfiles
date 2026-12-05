@@ -80,7 +80,7 @@
     # no inputs of its own: nothing to follow
     preservation.url = "github:nix-community/preservation";
 
-    # clean installs only: a host opts in by importing ./_disko.nix
+    # Hosts opt in via their disko.nix modules.
     disko = {
       url = "github:nix-community/disko/44761d4f745b95e037458a0e57133c5700c8e320";
       inputs.nixpkgs.follows = "nixpkgs";
