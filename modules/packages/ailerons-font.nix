@@ -6,22 +6,22 @@
         pname = "ailerons-font";
         version = "1.0";
 
+        dontUnpack = true;
         dontBuild = true;
 
         src = pkgs.fetchurl {
-          url = "https://font.download/dl/font/ailerons.zip";
-          hash = "sha256-2HgKWvCofGe0M29XxIXssg/uHP7cpkNDIJYHq7zyfdc=";
+          name = "Ailerons-Typeface.otf";
+          urls = [
+            "https://fonts.cdnfonts.com/s/88495/Ailerons-Typeface.otf"
+            "https://befonts.com/wp-content/uploads/2022/09/ailerons-typeface.otf"
+          ];
+          hash = "sha256-uvzPf7V1MahDIhJQhDekpuh99+eRJQo3vXFaIBiymSQ=";
         };
 
-        nativeBuildInputs = [ pkgs.unzip ];
-
-        unpackPhase = ''
-          unzip $src
-        '';
-
         installPhase = ''
-          mkdir -p $out/share/fonts/opentype
-          cp Ailerons-Typeface.otf $out/share/fonts/opentype/
+          runHook preInstall
+          install -Dm644 "$src" "$out/share/fonts/opentype/Ailerons-Typeface.otf"
+          runHook postInstall
         '';
       };
     };
