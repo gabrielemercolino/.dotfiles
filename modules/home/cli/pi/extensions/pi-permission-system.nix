@@ -90,6 +90,10 @@
                 "sudo *" = "ask";
               };
               external_directory = "ask";
+              external_directory_read = {
+                "/nix/store" = "allow";
+                "/nix/store/*" = "allow";
+              };
             };
           };
         };
