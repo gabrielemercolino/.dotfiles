@@ -23,7 +23,7 @@ in
     theme = "roathe-dark";
 
     nixos =
-      { pkgs, ... }:
+      { pkgs, host, ... }:
       {
         imports = with nixos; [
           ./_hardware-configuration.nix
@@ -114,6 +114,11 @@ in
               locale = "it";
             };
           };
+        };
+
+        programs.localsend = {
+          enable = true;
+          package = self.packages.${host.system}.localsend;
         };
       };
 
