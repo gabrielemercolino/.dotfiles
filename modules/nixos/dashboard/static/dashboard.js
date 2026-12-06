@@ -56,7 +56,16 @@ for (const card of document.querySelectorAll('[data-widget="minecraft"]')) {
     power.disabled = true;
     label.textContent = action === 'stop' ? states.deactivating : states.activating;
     try {
-      const result = await fetch('/api/minecraft/' + action, {method: 'POST', signal: AbortSignal.timeout(8000)});
+      const result = await fetch('/admin/api/minecraft/' + action, {
+        method: 'POST',
+        headers: {'X-Requested-With': 'XMLHttpRequest'},
+        redirect: 'manual',
+        signal: AbortSignal.timeout(8000)
+      });
+      if (result.status === 401 || result.type === 'opaqueredirect') {
+        window.location.assign('/admin/login');
+        return;
+      }
       if (!result.ok) throw new Error(String(result.status));
     } catch {
       announce('Comando non riuscito. Controlla lo stato del server e la sessione Access.');

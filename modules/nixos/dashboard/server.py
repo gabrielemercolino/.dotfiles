@@ -7,7 +7,7 @@ from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 import psutil
-from flask import Flask, abort, jsonify, render_template, request
+from flask import Flask, abort, jsonify, redirect, render_template, request
 from mcstatus import JavaServer
 from waitress import serve
 
@@ -65,7 +65,12 @@ def minecraft():
     return jsonify(minecraft_state())
 
 
-@app.post("/api/minecraft/<action>")
+@app.get("/admin/login")
+def admin_login():
+    return redirect("/", code=303)
+
+
+@app.post("/admin/api/minecraft/<action>")
 def control(action):
     if "minecraft" not in widgets or action not in ("start", "stop"):
         abort(404)
