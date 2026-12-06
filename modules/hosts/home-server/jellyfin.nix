@@ -12,10 +12,9 @@
         gab.dashboard.cards.jellyfin = {
           title = "Jellyfin";
           icon = "△";
-          color = "orange";
           order = 20;
           description = "Streaming";
-          url = "https://jellyfin.ciruzzo.win";
+          webUrl = "https://jellyfin.ciruzzo.win";
           widget = "jellyfin";
         };
 

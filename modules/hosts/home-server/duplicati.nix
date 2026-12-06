@@ -12,11 +12,10 @@
         gab.dashboard.cards.duplicati = {
           title = "Duplicati";
           icon = "▣";
-          color = "orange";
           order = 60;
           description = "Backup automatici";
           detailFile = "/run/dashboard-backup/status";
-          url = "https://duplicati.ciruzzo.win";
+          webUrl = "https://duplicati.ciruzzo.win";
         };
 
         systemd.tmpfiles.rules = [ "d /tank/duplicati 0700 ${user.name} duplicati -" ];
@@ -63,7 +62,7 @@
             NoNewPrivileges = true;
           };
           script = ''
-            ${pkgs.python3}/bin/python ${./_dashboard/backup-status.py} \
+            ${pkgs.python3}/bin/python ${./dashboard/backup-status.py} \
               "${config.services.duplicati.dataDir}/Duplicati-server.sqlite" /run/dashboard-backup/status
           '';
         };

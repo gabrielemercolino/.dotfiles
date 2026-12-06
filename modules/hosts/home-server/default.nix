@@ -28,7 +28,6 @@ in
       {
         imports = with nixos; [
           ./_hardware-configuration.nix
-          ./_dashboard/module.nix
           style
           cli
           services

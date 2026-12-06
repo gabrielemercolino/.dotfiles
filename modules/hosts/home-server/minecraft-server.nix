@@ -39,10 +39,9 @@
         gab.dashboard.cards.minecraft = {
           title = "Minecraft";
           icon = "◇";
-          color = "olive";
           order = 10;
           widget = "minecraft";
-          address = "minchiaraft.ciruzzo.win";
+          minecraftAddress = "minchiaraft.ciruzzo.win";
         };
 
         security.polkit.enable = true;

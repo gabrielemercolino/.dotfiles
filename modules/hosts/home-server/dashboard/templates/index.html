@@ -8,19 +8,19 @@
 <header><h1>home-server</h1><span>{{ hostname }}</span></header>
 <main aria-label="Servizi">
 {% for card in cards %}
-<fieldset class="{{ card.color }}" data-widget="{{ card.widget }}" {% if card.detailFile %}data-detail="{{ card.id }}"{% endif %}>
+<fieldset class="{{ ('olive', 'aqua', 'orange', 'yellow') | random }}" data-widget="{{ card.widget }}" {% if card.detailFile %}data-detail="{{ card.id }}"{% endif %}>
   <legend><span aria-hidden="true">{{ card.icon }}</span> {{ card.title }}</legend>
   {% if card.widget == "minecraft" %}
   <div class="controls">
     <span class="mc-state">In attesa…</span>
     <button class="power" disabled>Avvia</button>
-    <button class="copy" data-address="{{ card.address or '' }}" {% if not card.address %}disabled{% endif %}
-      aria-label="Copia indirizzo Minecraft" title="{{ 'Copia indirizzo' if card.address else 'Indirizzo Minecraft da configurare' }}">
+    <button class="copy" data-address="{{ card.minecraftAddress or '' }}" {% if not card.minecraftAddress %}disabled{% endif %}
+      aria-label="Copia indirizzo Minecraft" title="{{ 'Copia indirizzo' if card.minecraftAddress else 'Indirizzo Minecraft da configurare' }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="1"/><path d="M16 8V3H3v13h5"/></svg>
     </button>
   </div>
   {% else %}
-    {% if card.url %}<a href="{{ card.url }}" aria-label="Apri {{ card.title }}"><span class="detail">{{ card.description }}</span><span aria-hidden="true">↗</span></a>
+    {% if card.webUrl %}<a href="{{ card.webUrl }}" aria-label="Apri {{ card.title }}"><span class="detail">{{ card.description }}</span><span aria-hidden="true">↗</span></a>
     {% else %}<span class="detail">{{ card.description }}</span>{% endif %}
   {% endif %}
 </fieldset>

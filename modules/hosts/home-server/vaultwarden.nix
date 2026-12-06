@@ -5,10 +5,9 @@
       gab.dashboard.cards.vaultwarden = {
         title = "Vaultwarden";
         icon = "♜";
-        color = "aqua";
         order = 40;
         description = "Gestore password";
-        url = config.services.vaultwarden.config.DOMAIN;
+        webUrl = config.services.vaultwarden.config.DOMAIN;
       };
 
       systemd.tmpfiles.rules = [

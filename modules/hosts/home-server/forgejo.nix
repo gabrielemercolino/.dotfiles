@@ -12,10 +12,9 @@
         gab.dashboard.cards.forgejo = {
           title = "Forgejo";
           icon = "⑂";
-          color = "olive";
           order = 30;
           description = "Repository Git";
-          url = config.services.forgejo.settings.server.ROOT_URL;
+          webUrl = config.services.forgejo.settings.server.ROOT_URL;
         };
 
         services = {
