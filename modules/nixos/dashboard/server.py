@@ -70,14 +70,46 @@ def admin_login():
     return redirect("/", code=303)
 
 
-@app.post("/admin/api/minecraft/<action>")
-def control(action):
-    if "minecraft" not in widgets or action not in ("start", "stop"):
-        abort(404)
+def require_dashboard_origin():
     # Cloudflare Access authenticates requests at the tunnel. Browser mutations
     # must also originate on this dashboard (including when reached over localhost).
     if request.headers.get("Origin") != f"https://{settings['hostname']}":
         abort(403)
+
+
+@app.post("/admin/api/system/reboot")
+def reboot():
+    require_dashboard_origin()
+    # Access authenticates this path before forwarding to the loopback origin.
+    if not request.headers.get("Cf-Access-Jwt-Assertion"):
+        abort(401)
+    try:
+        subprocess.run(
+            [
+                "busctl",
+                "--system",
+                "call",
+                "org.freedesktop.login1",
+                "/org/freedesktop/login1",
+                "org.freedesktop.login1.Manager",
+                "Reboot",
+                "b",
+                "false",
+            ],
+            check=True,
+            capture_output=True,
+            timeout=4,
+        )
+    except (OSError, subprocess.SubprocessError):
+        abort(503)
+    return "", 202
+
+
+@app.post("/admin/api/minecraft/<action>")
+def control(action):
+    if "minecraft" not in widgets or action not in ("start", "stop"):
+        abort(404)
+    require_dashboard_origin()
     try:
         systemctl("--no-block", action)
     except (OSError, subprocess.SubprocessError):

@@ -11,6 +11,14 @@
       {
         imports = [ inputs.hermes-agent.nixosModules.default ];
 
+        gab.dashboard.cards.hermes = {
+          title = "Hermes";
+          description = "Assistente IA";
+          icon = "✦";
+          order = 70;
+          url = config.services.hermes-agent.settings.dashboard.public_url;
+        };
+
         services.hermes-agent = {
           enable = true;
 

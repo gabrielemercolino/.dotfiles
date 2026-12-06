@@ -31,5 +31,6 @@
 {% for id, label in [('cpu','CPU'),('ram','RAM'),('temperature','Temp'),('/','/'),('/tank','/tank'),('uptime','Uptime')] %}
 <span class="metric">{{ label }} <b data-metric="{{ id }}">—</b></span>
 {% endfor %}
+<button id="reboot" type="button">↻ Riavvia server</button>
 </footer>
 </html>

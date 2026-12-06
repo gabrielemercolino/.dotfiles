@@ -12,6 +12,36 @@ async function json(path) {
   return response.json();
 }
 
+async function adminCommand(path) {
+  const result = await fetch(path, {
+    method: 'POST',
+    headers: {'X-Requested-With': 'XMLHttpRequest'},
+    redirect: 'manual',
+    signal: AbortSignal.timeout(8000)
+  });
+  if (result.status === 401 || result.type === 'opaqueredirect') {
+    window.location.assign('/admin/login');
+    return false;
+  }
+  if (!result.ok) throw new Error(String(result.status));
+  return true;
+}
+
+const reboot = document.querySelector('#reboot');
+reboot.addEventListener('click', async () => {
+  if (!confirm("Riavviare l’intero home server? Tutti i servizi e le connessioni attive saranno interrotti.")) return;
+  reboot.disabled = true;
+  try {
+    if (await adminCommand('/admin/api/system/reboot')) {
+      announce('Riavvio richiesto.');
+    }
+  } catch {
+    announce('Richiesta di riavvio non riuscita.');
+  } finally {
+    reboot.disabled = false;
+  }
+});
+
 // Schedule the next poll after completion so a slow request cannot overwrite a newer one.
 async function poll(update, delay) {
   try {
@@ -56,17 +86,7 @@ for (const card of document.querySelectorAll('[data-widget="minecraft"]')) {
     power.disabled = true;
     label.textContent = action === 'stop' ? states.deactivating : states.activating;
     try {
-      const result = await fetch('/admin/api/minecraft/' + action, {
-        method: 'POST',
-        headers: {'X-Requested-With': 'XMLHttpRequest'},
-        redirect: 'manual',
-        signal: AbortSignal.timeout(8000)
-      });
-      if (result.status === 401 || result.type === 'opaqueredirect') {
-        window.location.assign('/admin/login');
-        return;
-      }
-      if (!result.ok) throw new Error(String(result.status));
+      await adminCommand('/admin/api/minecraft/' + action);
     } catch {
       announce('Comando non riuscito. Controlla lo stato del server e la sessione Access.');
     } finally {
