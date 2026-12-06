@@ -29,7 +29,7 @@
 <p id="notice" role="status"></p>
 <footer aria-label="Informazioni di sistema"><strong>Sistema</strong>
 {% for id, label in [('cpu','CPU'),('ram','RAM'),('temperature','Temp'),('/','/'),('/tank','/tank'),('uptime','Uptime')] %}
-<span>{{ label }} <b data-metric="{{ id }}">—</b></span>
+<span class="metric">{{ label }} <b data-metric="{{ id }}">—</b></span>
 {% endfor %}
 </footer>
 </html>
