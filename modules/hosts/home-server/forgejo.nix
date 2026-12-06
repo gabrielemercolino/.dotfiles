@@ -14,7 +14,7 @@
           icon = "⑂";
           order = 30;
           description = "Repository Git";
-          webUrl = config.services.forgejo.settings.server.ROOT_URL;
+          url = config.services.forgejo.settings.server.ROOT_URL;
         };
 
         services = {

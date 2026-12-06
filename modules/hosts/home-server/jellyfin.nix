@@ -14,7 +14,7 @@
           icon = "△";
           order = 20;
           description = "Streaming";
-          webUrl = "https://jellyfin.ciruzzo.win";
+          url = "https://jellyfin.ciruzzo.win";
           widget = "jellyfin";
         };
 

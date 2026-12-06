@@ -7,7 +7,7 @@
         icon = "♜";
         order = 40;
         description = "Gestore password";
-        webUrl = config.services.vaultwarden.config.DOMAIN;
+        url = config.services.vaultwarden.config.DOMAIN;
       };
 
       systemd.tmpfiles.rules = [

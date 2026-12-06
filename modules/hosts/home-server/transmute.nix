@@ -7,7 +7,7 @@
         icon = "⇄";
         order = 50;
         description = "Converti file";
-        webUrl = "https://transmute.ciruzzo.win";
+        url = "https://transmute.ciruzzo.win";
       };
 
       systemd.tmpfiles.rules = [ "d /tank/transmute 0755 root root -" ];

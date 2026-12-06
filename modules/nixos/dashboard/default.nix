@@ -1,6 +1,6 @@
 { ... }:
 {
-  hosts.home-server.nixos =
+  flake.modules.nixos.dashboard =
     {
       config,
       lib,
@@ -18,13 +18,13 @@
           detailFile = field (types.nullOr types.str) null;
           icon = field types.str "›";
           order = field types.int 100;
-          webUrl = field (types.nullOr (types.strMatching "https?://.+")) null;
+          url = field (types.nullOr (types.strMatching "https?://.+")) null;
           widget = field (types.enum [
             "link"
             "minecraft"
             "jellyfin"
           ]) "link";
-          minecraftAddress = field (types.nullOr types.str) null;
+          copyAddress = field (types.nullOr types.str) null;
         };
       };
       python = pkgs.python3.withPackages (p: [

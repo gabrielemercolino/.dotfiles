@@ -41,7 +41,7 @@
           icon = "◇";
           order = 10;
           widget = "minecraft";
-          minecraftAddress = "minchiaraft.ciruzzo.win";
+          copyAddress = "minchiaraft.ciruzzo.win";
         };
 
         security.polkit.enable = true;
