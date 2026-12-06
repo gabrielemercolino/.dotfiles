@@ -41,7 +41,7 @@ button:disabled { opacity: .55; cursor: default }
 footer { margin-top: auto; gap: .35rem .5rem; flex-wrap: wrap; border-top: 1px solid var(--line); padding: .6rem 0; font-size: .85rem }
 footer strong { color: var(--bg); background: var(--yellow); padding: .12rem .5rem }
 .metric { flex: none; white-space: nowrap; border: 1px solid var(--line); padding: .12rem .45rem }
-.metric b { display: inline-block; width: 6ch; font-weight: normal; font-variant-numeric: tabular-nums }
+.metric b { display: inline-block; width: 6ch; text-align: right; font-weight: normal; font-variant-numeric: tabular-nums }
 .metric [data-metric="ram"] { width: 12ch }
 .metric [data-metric="temperature"] { width: 9ch }
 .metric [data-metric="uptime"] { width: 11ch }
