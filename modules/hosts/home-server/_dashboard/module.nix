@@ -1,0 +1,79 @@
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  inherit (lib) mkOption types;
+  cfg = config.gab.dashboard;
+  field = type: default: mkOption { inherit type default; };
+  card = types.submodule {
+    options = {
+      title = mkOption { type = types.str; };
+      description = field types.str "";
+      detailFile = field (types.nullOr types.str) null;
+      icon = field types.str "›";
+      color = field (types.enum [
+        "olive"
+        "aqua"
+        "orange"
+        "yellow"
+      ]) "aqua";
+      order = field types.int 100;
+      url = field (types.nullOr (types.strMatching "https?://.+")) null;
+      widget = field (types.enum [
+        "link"
+        "minecraft"
+        "jellyfin"
+      ]) "link";
+      address = field (types.nullOr types.str) null;
+    };
+  };
+  python = pkgs.python3.withPackages (p: [
+    p.flask
+    p.waitress
+    p.psutil
+    p.mcstatus
+  ]);
+  settings = pkgs.writeText "dashboard.json" (
+    builtins.toJSON {
+      inherit (cfg) hostname port;
+      cards = lib.sort (a: b: a.order < b.order) (
+        lib.mapAttrsToList (id: value: value // { inherit id; }) cfg.cards
+      );
+    }
+  );
+in
+{
+  options.gab.dashboard = {
+    hostname = mkOption { type = types.str; };
+    port = field types.port 8082;
+    cards = field (types.attrsOf card) { };
+  };
+
+  config = {
+    users.groups.home-dashboard = { };
+    users.users.home-dashboard = {
+      isSystemUser = true;
+      group = "home-dashboard";
+    };
+
+    systemd.services.home-dashboard = {
+      description = "Home server dashboard";
+      wantedBy = [ "multi-user.target" ];
+      after = [ "sops-install-secrets.service" ];
+      path = [ pkgs.systemd ];
+      environment.DASHBOARD_CONFIG = settings;
+      serviceConfig = {
+        User = "home-dashboard";
+        ExecStart = "${python}/bin/python ${./.}/server.py";
+        Restart = "on-failure";
+        NoNewPrivileges = true;
+        ProtectSystem = "strict";
+        ProtectHome = true;
+        PrivateTmp = true;
+      };
+    };
+  };
+}

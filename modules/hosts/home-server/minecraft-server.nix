@@ -36,6 +36,26 @@
         whitelistFile = (pkgs.formats.json { }).generate "whitelist.json" whitelist;
       in
       {
+        gab.dashboard.cards.minecraft = {
+          title = "Minecraft";
+          icon = "◇";
+          color = "olive";
+          order = 10;
+          widget = "minecraft";
+          address = "minchiaraft.ciruzzo.win";
+        };
+
+        security.polkit.enable = true;
+        security.polkit.extraConfig = ''
+          polkit.addRule(function(action, subject) {
+            if (subject.user === "home-dashboard" &&
+                action.id === "org.freedesktop.systemd1.manage-units" &&
+                action.lookup("unit") === "pumpkin.service" &&
+                ["start", "stop"].indexOf(action.lookup("verb")) !== -1)
+              return polkit.Result.YES;
+          });
+        '';
+
         imports = [
           inputs.playit-nixos-module.nixosModules.default
         ];

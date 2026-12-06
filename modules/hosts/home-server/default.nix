@@ -28,10 +28,16 @@ in
       {
         imports = with nixos; [
           ./_hardware-configuration.nix
+          ./_dashboard/module.nix
           style
           cli
           services
         ];
+
+        gab.dashboard = {
+          hostname = "home.ciruzzo.win";
+          port = 8082;
+        };
 
         # ZFS pool config
         boot.supportedFilesystems.zfs = true;
