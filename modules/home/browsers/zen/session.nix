@@ -19,6 +19,9 @@
             # the next activation. Set to false to keep manual pins instead.
             pinsForce = true;
             pinsForceAction = "remove";
+            # Nix owns the spaces too: the random per-host space Zen creates on
+            # first run is dropped, so `id` below is valid on every host.
+            spacesForce = true;
 
             spaces.main = {
               name = "Space";
