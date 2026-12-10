@@ -1,0 +1,50 @@
+:root {
+  color-scheme: dark;
+  --bg: #282828;
+  --fg: #ebdbb2;
+  --line: #665c54;
+  --olive: #b8bb26;
+  --aqua: #8ec07c;
+  --yellow: #fabd2f;
+  --orange: #fe8019;
+  font: 15px/1.45 ui-monospace, monospace;
+  color: var(--fg);
+  background: var(--bg);
+}
+* { box-sizing: border-box }
+body { margin: 0; padding: 0 clamp(12px, 3vw, 40px); min-height: 100dvh; display: flex; flex-direction: column }
+header, footer, .controls, a { display: flex; align-items: center }
+header { justify-content: space-between; border-bottom: 1px solid var(--line); padding: 16px 0; gap: .75rem }
+header span { color: var(--yellow); font-size: .9rem }
+h1 { margin: 0; font-size: 1.15rem }
+main { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem 1rem; padding: 1.3rem 0 }
+fieldset { position: relative; min-width: 0; margin: 0; padding: .35rem .85rem .65rem; border: 1px solid var(--line) }
+.olive { --accent: var(--olive) }
+.orange { --accent: var(--orange) }
+.yellow { --accent: var(--yellow) }
+.aqua { --accent: var(--aqua) }
+legend { color: var(--accent); font-weight: bold; padding: 0 .4rem }
+fieldset:focus-within, fieldset:has(a:hover) { border-color: var(--accent) }
+a { color: inherit; text-decoration: none; justify-content: space-between; min-height: 2rem; gap: 1rem }
+a::after { content: ''; position: absolute; inset: 0 }
+a span:last-child { color: var(--accent) }
+.detail { overflow-wrap: anywhere }
+.controls { gap: .5rem; min-height: 2rem }
+.mc-state { flex: 1; font-size: .9rem }
+button { font: inherit; border: 1px solid currentColor; color: var(--yellow); background: transparent; padding: .2rem .55rem; cursor: pointer; min-height: 2rem }
+button:hover:enabled { background: #3c3836 }
+button:disabled { opacity: .55; cursor: default }
+.copy { color: var(--aqua); display: grid; place-items: center }
+.copy svg { width: 1rem; height: 1rem }
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px }
+#notice { margin: 0 0 1rem; color: var(--yellow) }
+footer { margin-top: auto; gap: .35rem .5rem; flex-wrap: wrap; border-top: 1px solid var(--line); padding: .6rem 0; font-size: .85rem }
+#reboot { margin-left: auto; font-size: inherit; min-height: 0; padding: .12rem .45rem }
+footer strong { color: var(--bg); background: var(--yellow); padding: .12rem .5rem }
+.metric { flex: none; white-space: nowrap; border: 1px solid var(--line); padding: .12rem .45rem }
+.metric b { display: inline-block; width: 6ch; text-align: right; font-weight: normal; font-variant-numeric: tabular-nums }
+.metric [data-metric="ram"] { width: 12ch }
+.metric [data-metric="temperature"] { width: 9ch }
+.metric [data-metric="uptime"] { width: 11ch }
+@media (max-width: 850px) { main { grid-template-columns: repeat(2,minmax(0,1fr)) } }
+@media (max-width: 580px) { main { grid-template-columns: 1fr } button { min-height: 2.5rem } }

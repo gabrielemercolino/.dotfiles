@@ -2,6 +2,14 @@
 {
   hosts.home-server = {
     nixos = { config, pkgs, ... }: {
+      gab.dashboard.cards.vaultwarden = {
+        title = "Vaultwarden";
+        icon = "♜";
+        order = 40;
+        description = "Gestore password";
+        url = config.services.vaultwarden.config.DOMAIN;
+      };
+
       systemd.tmpfiles.rules = [
         "d /tank/vaultwarden 0750 vaultwarden vaultwarden -"
         "d /tank/vaultwarden/data 0750 vaultwarden vaultwarden -"

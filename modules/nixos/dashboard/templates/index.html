@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home server</title>
+<link rel="stylesheet" href="/static/dashboard.css">
+<script type="module" src="/static/dashboard.js"></script>
+<header><h1>home-server</h1><span>{{ hostname }}</span></header>
+<main aria-label="Servizi">
+{% for card in cards %}
+<fieldset class="{{ ('olive', 'aqua', 'orange', 'yellow') | random }}" data-widget="{{ card.widget }}" {% if card.detailFile %}data-detail="{{ card.id }}"{% endif %}>
+  <legend><span aria-hidden="true">{{ card.icon }}</span> {{ card.title }}</legend>
+  {% if card.widget == "minecraft" %}
+  <div class="controls">
+    <span class="mc-state">In attesa…</span>
+    <button class="power" disabled>Avvia</button>
+    <button class="copy" data-address="{{ card.copyAddress or '' }}" {% if not card.copyAddress %}disabled{% endif %}
+      aria-label="Copia indirizzo Minecraft" title="{{ 'Copia indirizzo' if card.copyAddress else 'Indirizzo Minecraft da configurare' }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="1"/><path d="M16 8V3H3v13h5"/></svg>
+    </button>
+  </div>
+  {% else %}
+    {% if card.url %}<a href="{{ card.url }}" aria-label="Apri {{ card.title }}"><span class="detail">{{ card.description }}</span><span aria-hidden="true">↗</span></a>
+    {% else %}<span class="detail">{{ card.description }}</span>{% endif %}
+  {% endif %}
+</fieldset>
+{% endfor %}
+</main>
+<p id="notice" role="status"></p>
+<footer aria-label="Informazioni di sistema"><strong>Sistema</strong>
+{% for id, label in [('cpu','CPU'),('ram','RAM'),('temperature','Temp'),('/','/'),('/tank','/tank'),('uptime','Uptime')] %}
+<span class="metric">{{ label }} <b data-metric="{{ id }}">—</b></span>
+{% endfor %}
+<button id="reboot" type="button">↻ Riavvia server</button>
+</footer>
+</html>
