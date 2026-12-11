@@ -4,7 +4,7 @@
     socials.imports = [ self.modules.homeManager.discord ];
 
     discord =
-      { config, pkgs, ... }:
+      { config, host, ... }:
       let
         cfg = config.gab.socials.discord;
       in
@@ -14,7 +14,7 @@
         };
 
         config = lib.mkIf cfg.enable {
-          home.packages = [ (pkgs.discord.override { withEquicord = true; }) ];
+          home.packages = [ self.packages.${host.system}.serein ];
         };
       };
   };

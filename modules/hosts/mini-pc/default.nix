@@ -143,7 +143,10 @@ in
           services
         ];
 
-        home.packages = with self.packages.${host.system}; [ cisco-packet-tracer ];
+        home.packages = with self.packages.${host.system}; [
+          cisco-packet-tracer
+          serein
+        ];
 
         programs.git = {
           enable = true;
