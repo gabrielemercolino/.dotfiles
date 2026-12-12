@@ -27,7 +27,7 @@ function extensionFor(toolName, input) {
   if (toolName === "generate_report") return ".md";
   if (toolName === "generate_session_report") return ".html";
   const format = String(input?.format ?? "csv").toLowerCase();
-  return format === "xlsx" ? ".xlsx" : format === "json" ? ".json" : format === "parquet" ? ".parquet" : ".csv";
+  return `.${format}`;
 }
 
 function baseNameFor(toolName, input, requested) {
