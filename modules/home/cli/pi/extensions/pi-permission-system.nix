@@ -1,4 +1,187 @@
 { lib, ... }:
+let
+  rules = {
+    readers = {
+      # Read-only: no argument turns these into a writer.
+      allowed = {
+        text = [
+          "cat"
+          "head"
+          "tail"
+          "tac"
+          "rev"
+          "nl"
+          "wc"
+          "uniq"
+          "tr"
+          "cut"
+          "paste"
+          "join"
+          "comm"
+          "fold"
+          "expand"
+          "unexpand"
+          "column"
+          "numfmt"
+          "strings"
+          "file"
+          "od"
+          "hexdump"
+          "xxd"
+          "jq"
+          "diff"
+          "grep"
+          "egrep"
+          "fgrep"
+          "rg"
+          "ag"
+          "zcat"
+          "bzcat"
+          "xzcat"
+          "zstdcat"
+        ];
+
+        checksum = [
+          "cksum"
+          "md5sum"
+          "sha1sum"
+          "sha256sum"
+          "sha512sum"
+          "b2sum"
+          "base32"
+          "base64"
+          "basenc"
+        ];
+
+        filesystem = [
+          "ls"
+          "stat"
+          "pwd"
+          "basename"
+          "dirname"
+          "realpath"
+          "readlink"
+          "du"
+          "df"
+          "tree"
+        ];
+
+        system = [
+          "which"
+          "type"
+          "command -v"
+          "echo"
+          "printf"
+          "test"
+          "true"
+          "false"
+          "uname"
+          "hostname"
+          "id"
+          "whoami"
+          "printenv"
+          "date"
+          "uptime"
+          "free"
+          "ps"
+          "pgrep"
+        ];
+      };
+
+      # Command, with the flags that make it write. Each flag becomes a deny
+      # rule for that command; an empty list is a command with no such flag.
+      guarded = {
+        find = [
+          "-delete"
+          "-fprint"
+          "-fls"
+        ];
+        fd = [ ];
+        sed = [ "-i" ];
+        sort = [
+          "-o"
+          "--output"
+        ];
+        journalctl = [ "--vacuum" ];
+        xxd = [ "-r" ];
+        "systemctl status" = [ ];
+      };
+    };
+
+    # Shell state and navigation: cheap, and nothing leaves the box.
+    shellState = [
+      "cd"
+      "export"
+      "unset"
+    ];
+
+    # Never silent, whatever else matches.
+    asks = [
+      "sudo"
+    ];
+
+    # Always refused.
+    denies = [
+      "rm -rf"
+    ];
+
+    # Outside-CWD roots usable freely, read and write.
+    externalRoots = [
+      "/nix/store"
+      "/tmp"
+    ];
+  };
+
+  # `mkRules action [ "cmd" … ]` → { "cmd *" = action; … }
+  mkRules = action: cmds:
+    cmds
+    |> (map (cmd: {
+      name = "${cmd} *";
+      value = action;
+    }))
+    |> builtins.listToAttrs;
+
+  # Each guarded command's write flags become deny rules for that command.
+  flagDenies = rules.readers.guarded
+    |> (builtins.mapAttrs (
+      cmd: flags:
+      map (flag: {
+        name = "${cmd} ${flag}*";
+        value = "deny";
+      }) flags
+    ))
+    |> builtins.attrValues
+    |> builtins.concatLists
+    |> builtins.listToAttrs;
+
+  allowedBash = [
+    (builtins.concatLists (builtins.attrValues rules.readers.allowed))
+    (builtins.attrNames rules.readers.guarded)
+    rules.shellState
+  ]
+  |> builtins.concatLists
+  |> (mkRules "allow");
+
+  allowedRoots = rules.externalRoots
+    |> (builtins.concatMap (root: [
+      root
+      "${root}/*"
+    ]))
+    |> (map (path: {
+      name = path;
+      value = "allow";
+    }))
+    |> builtins.listToAttrs;
+
+  bashRules = [
+    { "*" = "ask"; }
+    allowedBash
+    flagDenies
+    (mkRules "deny" rules.denies)
+    (mkRules "ask" rules.asks)
+  ]
+  |> (builtins.foldl' (acc: rule: acc // rule) { });
+in
 {
   flake.modules.homeManager = {
     pi =
@@ -22,78 +205,9 @@
                 "*.env.*" = "deny";
                 "*.env.example" = "allow";
               };
-              bash = {
-                "*" = "ask";
-
-                # read-only core
-                "cat *" = "allow";
-                "head *" = "allow";
-                "tail *" = "allow";
-                "wc *" = "allow";
-                "grep *" = "allow";
-                "egrep *" = "allow";
-                "fgrep *" = "allow";
-                "rg *" = "allow";
-                "ag *" = "allow";
-                "diff *" = "allow";
-                "ls *" = "allow";
-                "stat *" = "allow";
-                "pwd *" = "allow";
-                "basename *" = "allow";
-                "dirname *" = "allow";
-                "realpath *" = "allow";
-                "readlink *" = "allow";
-                "du *" = "allow";
-                "df *" = "allow";
-                "which *" = "allow";
-                "type *" = "allow";
-                "command -v *" = "allow";
-                "echo *" = "allow";
-                "printf *" = "allow";
-                "test *" = "allow";
-                "true *" = "allow";
-                "false *" = "allow";
-                "uname *" = "allow";
-                "hostname *" = "allow";
-                "id *" = "allow";
-                "whoami *" = "allow";
-                "printenv *" = "allow";
-                "date *" = "allow";
-                "uptime *" = "allow";
-                "free *" = "allow";
-                "ps *" = "allow";
-                "pgrep *" = "allow";
-
-                # shell state / navigation
-                "cd *" = "allow";
-                "export *" = "allow";
-                "unset *" = "allow";
-
-                # allow guarded readers, the write forms are denied below
-                "find *" = "allow";
-                "fd *" = "allow";
-                "sed *" = "allow";
-                "sort *" = "allow";
-                "journalctl *" = "allow";
-
-                "systemctl status *" = "allow";
-
-                # hard denies
-                "rm -rf *" = "deny";
-                "find * -delete*" = "deny";
-                "find * -fprint*" = "deny";
-                "find * -fls*" = "deny";
-                "sed -i*" = "deny";
-                "sort -o *" = "deny";
-                "sort --output *" = "deny";
-                "journalctl --vacuum*" = "deny";
-                "sudo *" = "ask";
-              };
-              external_directory = "ask";
-              external_directory_read = {
-                "/nix/store" = "allow";
-                "/nix/store/*" = "allow";
-              };
+              bash = bashRules;
+              external_directory = { "*" = "ask"; } // allowedRoots;
+              external_directory_read = allowedRoots;
             };
           };
         };
