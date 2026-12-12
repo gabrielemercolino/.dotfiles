@@ -10,11 +10,7 @@
         agentDir = "${config.xdg.configHome}/pi/agent";
       in
       {
-        options.gab.cli.pi = {
-          enable = lib.mkEnableOption "pi coding agent";
-
-          remote.enable = lib.mkEnableOption "the Hermes-like agent mode";
-        };
+        options.gab.cli.pi.enable = lib.mkEnableOption "pi coding agent";
 
         config = lib.mkIf cfg.enable {
           programs.pi-coding-agent = {

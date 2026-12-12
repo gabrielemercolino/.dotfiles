@@ -7,7 +7,7 @@
         cfg = config.gab.cli.pi;
       in
       {
-        config = lib.mkIf (cfg.enable && cfg.remote.enable) {
+        config = lib.mkIf cfg.enable {
           programs.pi-coding-agent = {
             extraPackages = [ pkgs.nodejs ];
             settings.packages = [ "npm:pi-hermes-memory" ];

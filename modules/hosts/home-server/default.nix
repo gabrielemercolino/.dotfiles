@@ -129,7 +129,6 @@ in
 
             pi = {
               enable = true;
-              remote.enable = true;
             };
           };
 
