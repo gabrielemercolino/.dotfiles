@@ -18,6 +18,9 @@
       in
       {
         config = lib.mkIf (cfg.enable && cfg.remote.enable) {
+          # Generated charts, exports and reports belong in /tmp
+          home.sessionVariables.PI_DATA_AGENT_ALLOWED_PATHS = "/tmp";
+
           programs.pi-coding-agent = {
             extraPackages =
               with pkgs;
