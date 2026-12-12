@@ -126,7 +126,15 @@ in
 
           cli = {
             yazi.enable = true;
-            pi.enable = true;
+
+            pi = {
+              enable = true;
+
+              remote = {
+                enable = true;
+                publicUrl = "https://piweb.ciruzzo.win";
+              };
+            };
           };
 
           services = {

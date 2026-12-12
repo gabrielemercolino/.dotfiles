@@ -12,6 +12,8 @@
       {
         options.gab.cli.pi = {
           enable = lib.mkEnableOption "pi coding agent";
+
+          remote.enable = lib.mkEnableOption "the Hermes-like agent mode";
         };
 
         config = lib.mkIf cfg.enable {
