@@ -129,11 +129,7 @@ in
 
             pi = {
               enable = true;
-
-              remote = {
-                enable = true;
-                publicUrl = "https://piweb.ciruzzo.win";
-              };
+              remote.enable = true;
             };
           };
 
