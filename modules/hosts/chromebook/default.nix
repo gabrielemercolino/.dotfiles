@@ -173,6 +173,7 @@ in
               enable = true;
               rea.native.enable = true;
             };
+            t3code.enable = true;
           };
 
           music = {
