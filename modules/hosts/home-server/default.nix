@@ -129,6 +129,7 @@ in
 
             pi.enable = true;
             t3code.enable = true;
+            a0lite.enable = true;
           };
 
           services = {
