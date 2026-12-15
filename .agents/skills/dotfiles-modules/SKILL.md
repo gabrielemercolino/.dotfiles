@@ -27,7 +27,8 @@ themes/<name>/      styling themes, consumed by the style modules
 ## Basics
 
 `import-tree ./modules` imports every `*.nix` under `modules/` as a flake-parts
-module. Paths containing `/_` are ignored (eg. `_hardware-configuration.nix`).
+module. Every `.nix` file there must be a flake-parts module; paths containing
+`/_` are the explicit exceptions (eg. `_hardware-configuration.nix`).
 
 `modules/flake/flake-parts.nix` declares the registry option `flake.modules`
 and wraps each entry so the NixOS/HM module system deduplicates it.
@@ -69,8 +70,7 @@ For rules about option definitions see `./OPTIONS.md`.
 
 ## Collectors
 
-A collector is a module whose only job is to import a group of modules.
-See `./COLLECTORS.md` for more info. 
+A collector groups modules under one name. See `./COLLECTORS.md` for more info.
 
 ## Hosts
 
@@ -78,4 +78,7 @@ For rules about hosts definitions see `./HOSTS.md`.
 
 ## Packages & other outputs
 
-For rules about packages & other outputs see `./OTHERS.md`
+- `modules/packages/<name>.nix` → `perSystem.packages.<name>`.
+- `modules/flake/*` → infrastructure (hosts option, devshell, treefmt, systems).
+- `perSystem` can also build a package alongside a module.
+  Example: `modules/home/core/gab/default.nix`.

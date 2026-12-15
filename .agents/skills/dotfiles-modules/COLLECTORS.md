@@ -1,7 +1,10 @@
 # Collectors
 
-A collector is a module whose only job is to import a group of modules.
-Each member registers itself into its collector:
+A collector is a module named after its category (`cli`, `gaming`, …). It is
+built up from contributions: each member module appends its own import to the
+collector, and flake-parts merges all contributions into the one collector
+module. So the collector file does not exist anywhere; the merged result is the
+collector.
 
 ```nix
 { self, lib, ... }:
@@ -12,10 +15,10 @@ Each member registers itself into its collector:
     <name> =
       { config, pkgs, ... }:
       let
-        cfg = config.gab.<...>;
+        cfg = config.gab.<collector>.<name>;
       in
       {
-        options.gab.<...> = { enable = lib.mkEnableOption "..."; };
+        options.gab.<collector>.<name> = { enable = lib.mkEnableOption "..."; };
         config = lib.mkIf cfg.enable { ... };
       };
   };
@@ -46,8 +49,9 @@ Default to a single `<name>.nix` in the collector dir. Split only when it grows:
 - `default.nix` — the main part: registers the collector import **and** defines
   options/main config.
 - sibling files — set `flake.modules.<class>.<name> = <module>` directly (no
-  collector import). They merge into the same module (`types.deferredModule`
-  merges).
+  collector import). They merge into the same module via `types.deferredModule`;
+  `options` may be declared in more than one of them, as long as no option is
+  declared twice.
 
 ```nix
 # modules/home/<collector>/<name>/default.nix
@@ -59,10 +63,10 @@ Default to a single `<name>.nix` in the collector dir. Split only when it grows:
     <name> =
       { config, pkgs, ... }:
       let
-        cfg = config.gab.<...>;
+        cfg = config.gab.<collector>.<name>;
       in
       {
-        options.gab.<...> = { enable = lib.mkEnableOption "..."; };
+        options.gab.<collector>.<name> = { enable = lib.mkEnableOption "..."; };
         config = lib.mkIf cfg.enable { ... };
       };
   };
@@ -99,6 +103,8 @@ in one place and register the nixos side in the adapter `hm` collector:
     <name>-hm =
       { config, user, ... }:
       let
+        # the HM option only exists if the host imported the HM collector,
+        # hence the `or`
         cfg = config.home-manager.users.${user.name}.gab.<...> or { enable = false; };
       in
       {
@@ -122,6 +128,9 @@ in one place and register the nixos side in the adapter `hm` collector:
   };
 }
 ```
+
+`nixos.hm` is auto-imported only for hosts with `home != null` (see
+`modules/flake/hosts.nix`), so an adapter never reaches a headless host.
 
 The host imports only the HM collector; the nixos side arrives via `nixos.hm`.
 Example: `modules/home/wm/hyprland/default.nix`.
