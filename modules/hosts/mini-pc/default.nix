@@ -145,7 +145,7 @@ in
 
         home.packages = with self.packages.${host.system}; [
           cisco-packet-tracer
-          serein
+          quill
         ];
 
         programs.git = {
