@@ -188,7 +188,6 @@ in
           };
 
           cli = {
-            hermes.enable = true;
             yazi.enable = true;
             pi.enable = true;
             t3code.enable = true;
