@@ -19,6 +19,8 @@
         };
 
         config = lib.mkIf cfg.enable {
+          preservation.preserveAt."/persistent".directories = [ "/var/lib/docker" ];
+
           users.users.${user.name}.extraGroups = [ "docker" ];
 
           virtualisation.docker.enable = true;

@@ -77,18 +77,10 @@ in
             ssh.enable = true;
             direnv.enable = true;
             docker.enable = true;
+            tailscale.enable = true;
           };
 
           login.sddm.enable = true;
-        };
-
-        # root is tmpfs, everything else lives on /persistent
-        gab.preservation = {
-          directories = [
-            "/var/lib/docker"
-            "/var/lib/tailscale"
-            "/var/lib/sddm"
-          ];
         };
 
         services = {
@@ -97,8 +89,6 @@ in
           logind.settings.Login = {
             HandlePowerKey = "ignore"; # don’t shutdown when power button is short-pressed
           };
-
-          tailscale.enable = true;
         };
 
         environment.systemPackages = [

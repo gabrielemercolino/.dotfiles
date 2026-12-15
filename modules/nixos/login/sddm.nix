@@ -21,6 +21,8 @@
         };
 
         config = lib.mkIf cfg.enable {
+          preservation.preserveAt."/persistent".directories = [ "/var/lib/sddm" ];
+
           programs.silentSDDM = {
             enable = true;
             theme = "default";

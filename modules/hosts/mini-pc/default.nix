@@ -44,19 +44,7 @@ in
         users.defaultUserShell = pkgs.zsh;
         programs.zsh.enable = true;
 
-        # /etc/shadow, the sops key path and the journal cap live in the
-        # preservation module
         gab = {
-          preservation = {
-            directories = [
-              "/var/lib/docker"
-              "/var/lib/tailscale"
-              "/var/lib/bluetooth"
-              "/var/lib/sddm"
-            ];
-          };
-
-
           cli = {
             bashmount.enable = true;
           };
@@ -77,6 +65,7 @@ in
             ssh.enable = true;
             direnv.enable = true;
             docker.enable = true;
+            tailscale.enable = true;
           };
 
           login.sddm.enable = true;
@@ -97,7 +86,6 @@ in
             };
           };
           xserver.excludePackages = [ pkgs.xterm ];
-          tailscale.enable = true;
           # journal lives on /persistent/var/log/journal; without a cap it grows
           # to 10% of the filesystem (4G here)
           journald.settings.Journal.SystemMaxUse = "1G";
