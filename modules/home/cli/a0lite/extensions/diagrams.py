@@ -1,4 +1,4 @@
-"""Serve draw.io and interactive HTML diagrams written under /tmp/a0lite-diagrams as a local web page."""
+"""Serve draw.io and interactive HTML diagrams written under /tmp/diagrams as a local web page."""
 
 import json
 import os
@@ -17,8 +17,8 @@ from core.extensions import Call, after
 
 from .tools import Result, tool
 
-DIR = Path("/tmp/a0lite-diagrams")
-STATE = Path("/tmp/a0lite-diagrams-server.json")
+DIR = Path("/tmp/diagrams")
+STATE = Path("/tmp/diagrams-a0lite-server.json")
 
 SERVER = r'''
 import html, json, os, sys
@@ -180,12 +180,12 @@ def serve(file: str = "") -> str:
 
 @tool(
     "serve_diagrams",
-    "Serve the .drawio and .html diagrams in /tmp/a0lite-diagrams as a local web page and open the browser. "
+    "Serve the .drawio and .html diagrams in /tmp/diagrams as a local web page and open the browser. "
     "Pass file=<name> to open a specific diagram, or omit it for the index. Call it again after writing files.",
     {
         "type": "object",
         "properties": {
-            "file": {"type": "string", "description": "Optional file name inside /tmp/a0lite-diagrams to open."},
+            "file": {"type": "string", "description": "Optional file name inside /tmp/diagrams to open."},
         },
         "required": [],
     },
@@ -197,7 +197,7 @@ async def serve_diagrams(file: str = "") -> str | Result:
         return Result(str(error), False)
 
 
-@command("diagrams", "Serve diagrams from /tmp/a0lite-diagrams and open the browser; `diagrams <file>` or `diagrams stop`")
+@command("diagrams", "Serve diagrams from /tmp/diagrams and open the browser; `diagrams <file>` or `diagrams stop`")
 def diagrams(args: str = "") -> None:
     args = args.strip()
     if args == "stop":

@@ -5,7 +5,7 @@ description: Load when asked to draw a diagram or schema with draw.io. Writes .d
 
 # Draw.io diagrams
 
-Write uncompressed `.drawio` XML files into `/tmp/a0lite-diagrams/` (create the directory if missing).
+Write uncompressed `.drawio` XML files into `/tmp/diagrams/` (create the directory if missing).
 Only move them to a persistent location when the user explicitly asks.
 
 Minimal skeleton:

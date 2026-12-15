@@ -1,13 +1,13 @@
 ---
 name: architecture-diagram
-description: Load when asked for an interactive, click-through architecture diagram (system, data flow, CI/CD, multi-agent): single self-contained HTML with animated step-by-step flows, modes, dark/light theme.
+description: "Use for any diagram/schema request. Creates one self-contained interactive HTML page built from the template, saved to /tmp/diagrams/<name>.html and served with serve_diagrams"
 ---
 
 # Interactive architecture diagrams (single HTML)
 
 Start from `template.html` next to this file; copy it, then edit only its marked sections. Do not build CSS, player, wires, side panel or linter yourself.
 
-Save the result as `/tmp/a0lite-diagrams/<name>.html` (create the dir if missing).
+Save the result as `/tmp/diagrams/<name>.html` (create the dir if missing).
 Only move it to a persistent location when the user explicitly asks.
 Call `serve_diagrams` (optionally with `file: "<name>.html"`) to serve it and open it in the browser.
 

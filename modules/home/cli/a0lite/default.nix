@@ -77,7 +77,7 @@
 
             "a0lite/config/.a0lite/skills/diagrams/SKILL.md".source = ./skills/diagrams/SKILL.md;
 
-            "a0lite/config/.a0lite/skills/architecture-diagram".source = ./skills/architecture-diagram;
+            "a0lite/config/.a0lite/skills/architecture-diagram".source = ../pi/skills/architecture-diagram;
           };
 
           sops.templates."a0lite-config" = {
