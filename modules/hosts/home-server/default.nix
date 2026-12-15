@@ -61,18 +61,12 @@ in
             ssh.enable = true;
             direnv.enable = true;
             docker.enable = true;
-          };
-        };
 
-        sops = {
-          useSystemdActivation = true;
-        };
-
-        services = {
-          tailscale = {
-            enable = true;
-            openFirewall = true;
-            useRoutingFeatures = "server";
+            tailscale = {
+              enable = true;
+              openFirewall = true;
+              useRoutingFeatures = "server";
+            };
           };
         };
 

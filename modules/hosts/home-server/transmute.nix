@@ -2,6 +2,8 @@
 {
   hosts.home-server = {
     nixos = { config, ... }: {
+      systemd.tmpfiles.rules = [ "d /tank/transmute 0755 root root -" ];
+
       gab.dashboard.cards.transmute = {
         title = "Transmute";
         icon = "⇄";
@@ -9,8 +11,6 @@
         description = "Converti file";
         url = "https://transmute.ciruzzo.win";
       };
-
-      systemd.tmpfiles.rules = [ "d /tank/transmute 0755 root root -" ];
 
       sops = {
         secrets."transmute/auth/key" = { };

@@ -36,6 +36,16 @@
         whitelistFile = (pkgs.formats.json { }).generate "whitelist.json" whitelist;
       in
       {
+        preservation.preserveAt."/persistent".directories = [
+          "/var/lib/private/pumpkin"
+          {
+            directory = "/var/lib/private/playit";
+            user = "nobody";
+            group = "nogroup";
+            mode = "0700";
+          }
+        ];
+
         gab.dashboard.cards.minecraft = {
           title = "Minecraft";
           icon = "◇";

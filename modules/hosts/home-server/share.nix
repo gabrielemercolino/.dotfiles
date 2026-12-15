@@ -4,6 +4,8 @@
     nixos = { config, user, ... }: {
       systemd.tmpfiles.rules = [ "d /tank/media 0755 ${user.name} users -" ];
 
+      preservation.preserveAt."/persistent".directories = [ "/var/lib/samba" ];
+
       services = {
         samba = {
           enable = true;

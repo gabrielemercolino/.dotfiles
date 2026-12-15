@@ -9,6 +9,8 @@
         ...
       }:
       {
+        systemd.tmpfiles.rules = [ "d /tank/jellyfin 0755 ${user.name} users -" ];
+
         gab.dashboard.cards.jellyfin = {
           title = "Jellyfin";
           icon = "△";
@@ -22,8 +24,6 @@
         systemd.services.home-dashboard.serviceConfig.LoadCredential = [
           "jellyfin-key:${config.sops.secrets."homepage/jellyfin/key".path}"
         ];
-
-        systemd.tmpfiles.rules = [ "d /tank/jellyfin 0755 ${user.name} users -" ];
 
         services = {
           jellyfin = {

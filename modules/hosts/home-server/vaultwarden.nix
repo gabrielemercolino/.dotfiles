@@ -1,7 +1,20 @@
-{ ... }:
 {
   hosts.home-server = {
     nixos = { config, pkgs, ... }: {
+      systemd.tmpfiles.rules = [
+        "d /tank/vaultwarden 0750 vaultwarden vaultwarden -"
+        "d /tank/vaultwarden/data 0750 vaultwarden vaultwarden -"
+      ];
+
+      preservation.preserveAt."/persistent".directories = [
+        {
+          directory = "/var/lib/vaultwarden";
+          user = "vaultwarden";
+          group = "vaultwarden";
+          mode = "0700";
+        }
+      ];
+
       gab.dashboard.cards.vaultwarden = {
         title = "Vaultwarden";
         icon = "♜";
@@ -9,11 +22,6 @@
         description = "Gestore password";
         url = config.services.vaultwarden.config.DOMAIN;
       };
-
-      systemd.tmpfiles.rules = [
-        "d /tank/vaultwarden 0750 vaultwarden vaultwarden -"
-        "d /tank/vaultwarden/data 0750 vaultwarden vaultwarden -"
-      ];
 
       sops = {
         secrets = {
