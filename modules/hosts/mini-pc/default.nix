@@ -52,6 +52,7 @@ in
           apps = {
             corectrl.enable = true;
             lact.enable = true;
+            localsend.enable = true;
           };
 
           gaming = {
@@ -96,11 +97,6 @@ in
               locale = "it";
             };
           };
-        };
-
-        programs.localsend = {
-          enable = true;
-          package = self.packages.${host.system}.localsend;
         };
       };
 

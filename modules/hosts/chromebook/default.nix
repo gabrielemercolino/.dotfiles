@@ -60,13 +60,13 @@ in
         users.users.${user.name}.extraGroups = [ "wireshark" ];
 
         gab = {
-
           cli = {
             bashmount.enable = true;
           };
 
           apps = {
             corectrl.enable = true;
+            localsend.enable = true;
           };
 
           gaming = {
