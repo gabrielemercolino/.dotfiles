@@ -4,51 +4,19 @@
   lib,
   ...
 }:
-let
-  inherit (lib)
-    mkOption
-    mkEnableOption
-    mkIf
-    mkDefault
-    ;
-  inherit (lib.types) str listOf;
-in
 {
   flake.modules.nixos = {
     core.imports = [ self.modules.nixos.kernel ];
 
     kernel =
-      { config, pkgs, ... }:
-      let
-        cfg = config.gab.kernel;
-      in
+      { pkgs, ... }:
       {
-        options.gab.kernel = {
-          scx = {
-            enable = mkEnableOption "scx";
-            scheduler = mkOption {
-              type = str;
-              default = "scx_lavd";
-            };
-            args = mkOption {
-              type = listOf str;
-              default = [ "--performance" ];
-            };
-          };
-        };
-
         config = {
           # cachyos kernel stuff
           nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
 
-          boot.kernelPackages = mkDefault pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto;
+          boot.kernelPackages = lib.mkDefault pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto;
           # boot.kernelPackages = mkDefault pkgs.linuxPackages_latest;
-
-          services.scx = mkIf cfg.scx.enable {
-            enable = true;
-            scheduler = cfg.scx.scheduler;
-            extraArgs = cfg.scx.args;
-          };
         };
       };
   };

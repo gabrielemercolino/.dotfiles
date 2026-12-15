@@ -60,9 +60,6 @@ in
         users.users.${user.name}.extraGroups = [ "wireshark" ];
 
         gab = {
-          kernel = {
-            # scx.enable = true;
-          };
 
           cli = {
             bashmount.enable = true;

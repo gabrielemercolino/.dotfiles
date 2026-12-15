@@ -56,9 +56,6 @@ in
             ];
           };
 
-          kernel = {
-            # scx.enable = true;
-          };
 
           cli = {
             bashmount.enable = true;
