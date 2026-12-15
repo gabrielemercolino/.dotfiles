@@ -86,9 +86,6 @@ in
             };
           };
           xserver.excludePackages = [ pkgs.xterm ];
-          # journal lives on /persistent/var/log/journal; without a cap it grows
-          # to 10% of the filesystem (4G here)
-          journald.settings.Journal.SystemMaxUse = "1G";
           sunshine = {
             enable = true;
             autoStart = true;
