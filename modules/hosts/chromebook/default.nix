@@ -54,11 +54,6 @@ in
 
         sops.secrets = { };
 
-        programs.wireshark = {
-          enable = true;
-        };
-        users.users.${user.name}.extraGroups = [ "wireshark" ];
-
         gab = {
           cli = {
             bashmount.enable = true;
@@ -67,6 +62,7 @@ in
           apps = {
             corectrl.enable = true;
             localsend.enable = true;
+            wireshark.enable = true;
           };
 
           gaming = {
@@ -93,7 +89,6 @@ in
 
         environment.systemPackages = [
           pkgs.moonlight-qt
-          pkgs.wireshark
           pkgs.intel-gpu-tools
           pkgs.libva-utils
         ];

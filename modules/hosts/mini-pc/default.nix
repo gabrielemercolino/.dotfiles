@@ -53,6 +53,7 @@ in
             corectrl.enable = true;
             lact.enable = true;
             localsend.enable = true;
+            wireshark.enable = true;
           };
 
           gaming = {
