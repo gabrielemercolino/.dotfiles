@@ -12,8 +12,6 @@
             extraPackages = [ pkgs.nodejs ];
             settings.packages = [ "npm:@gotgenes/pi-subagents" ];
           };
-
-          xdg.configFile."pi/agent/agents/Explore.md".source = ./agents/Explore.md;
         };
       };
   };

@@ -169,10 +169,7 @@ in
           cli = {
             hermes.enable = true;
             yazi.enable = true;
-            pi = {
-              enable = true;
-              rea.native.enable = true;
-            };
+            pi.enable = true;
             t3code.enable = true;
             a0lite.enable = true;
           };

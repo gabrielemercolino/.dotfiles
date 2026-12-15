@@ -22,6 +22,7 @@
               defaultThinkingLevel = "high";
               markdown.mermaid = "final";
               skills = [ ./skills ];
+              defaultTools = [ "+codemode" ];
             };
             appendSystem = ./APPEND_SYSTEM.md;
           };
