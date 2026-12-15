@@ -74,6 +74,7 @@ in
             direnv.enable = true;
             docker.enable = true;
             tailscale.enable = true;
+            syncthing.enable = true;
           };
 
           login.sddm.enable = true;
