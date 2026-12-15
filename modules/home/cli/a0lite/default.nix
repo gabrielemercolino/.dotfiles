@@ -64,20 +64,15 @@
           xdg.configFile = {
             "a0lite/config/.a0lite/AGENTS.md".source = ./AGENTS.md;
 
-            "a0lite/config/.a0lite/extensions/memory.py".source = ./extensions/memory.py;
+            "a0lite/config/.a0lite/extensions".source = ./extensions;
 
-            "a0lite/config/.a0lite/extensions/web.py".source = ./extensions/web.py;
-
-            "a0lite/config/.a0lite/extensions/diagrams.py".source = ./extensions/diagrams.py;
-
-            "a0lite/config/.a0lite/skills/versioning-preferences/SKILL.md".source =
-              ../pi/skills/versioning-preferences/SKILL.md;
-
-            "a0lite/config/.a0lite/skills/subagents/SKILL.md".source = ./skills/subagents/SKILL.md;
-
-            "a0lite/config/.a0lite/skills/diagrams/SKILL.md".source = ./skills/diagrams/SKILL.md;
-
-            "a0lite/config/.a0lite/skills/architecture-diagram".source = ../pi/skills/architecture-diagram;
+            "a0lite/config/.a0lite/skills".source = pkgs.symlinkJoin {
+              name = "a0lite-skills";
+              paths = [
+                ./skills
+                ../pi/skills
+              ];
+            };
           };
 
           sops.templates."a0lite-config" = {
