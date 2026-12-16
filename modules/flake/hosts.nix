@@ -125,8 +125,8 @@ in
         nixos = name: host: {
           imports = [
             modules.nixos.core
+            host.nixos
           ]
-          ++ [ host.nixos ]
           ++ lib.optional (host.home != null) modules.nixos.hm;
 
           system.stateVersion = mkDefault stateVersion;
