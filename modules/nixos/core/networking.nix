@@ -6,6 +6,11 @@
     networking =
       { user, host, ... }:
       {
+        preservation.preserveAt."/persistent".directories = [
+          "/etc/NetworkManager/system-connections"
+          "/var/lib/NetworkManager"
+        ];
+
         users.users.${user.name}.extraGroups = [ "networkmanager" ];
         networking = {
           hostName = host.name;
