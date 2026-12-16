@@ -5,20 +5,7 @@
   ...
 }:
 let
-  inherit (lib)
-    mkOption
-    optional
-    types
-    ;
-
-  pathList = mkOption {
-    type = types.listOf (types.either types.str (types.attrsOf types.anything));
-    default = [ ];
-    description = ''
-      Paths (or preservation attrsets like { directory = "..."; inInitrd = true; })
-      to keep across reboots.
-    '';
-  };
+  inherit (lib) optional;
 in
 {
   flake.modules.nixos = {
@@ -27,8 +14,6 @@ in
     preservation =
       { config, ... }:
       let
-        cfg = config.gab.preservation;
-
         # state every NixOS install needs to keep its identity across boots
         baseDirectories = [
           {
@@ -53,11 +38,6 @@ in
       {
         imports = [ inputs.preservation.nixosModules.default ];
 
-        options.gab.preservation = {
-          directories = pathList;
-          files = pathList;
-        };
-
         config = {
           boot.tmp.cleanOnBoot = true;
 
@@ -75,8 +55,8 @@ in
             enable = true;
 
             preserveAt."/persistent" = {
-              directories = baseDirectories ++ cfg.directories;
-              files = baseFiles ++ cfg.files;
+              directories = baseDirectories;
+              files = baseFiles;
             };
           };
         };
