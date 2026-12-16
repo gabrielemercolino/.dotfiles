@@ -96,14 +96,6 @@
       inputs.flake-parts.follows = "flake-parts";
     };
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
-
-    hermes-agent = {
-      url = "github:NousResearch/hermes-agent";
-      inputs = {
-        home-manager.follows = "home-manager";
-        flake-parts.follows = "flake-parts";
-      };
-    };
   };
 
   nixConfig = {
