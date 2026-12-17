@@ -6,6 +6,7 @@ in
 {
   hosts.home-server = {
     system = "x86_64-linux";
+    headless = true;
 
     localization = {
       keyboard.layout = "it";

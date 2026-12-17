@@ -48,6 +48,8 @@ let
         default = null;
       };
 
+      headless = mkEnableOption "headless mode (skip graphical packages and services)";
+
       user = {
         name = mkOption {
           type = types.str;
@@ -115,7 +117,7 @@ in
         inherit (host) audio user localization;
         host = {
           inherit name;
-          inherit (host) system theme performance;
+          inherit (host) system theme performance headless;
         };
       };
 
