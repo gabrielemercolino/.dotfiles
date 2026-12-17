@@ -6,7 +6,7 @@
     flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
   inputs = {
-    nixpkgs.url = "nixpkgs/f13cc2263db2091fb4650f8029eb334455cbde33";
+    nixpkgs.url = "nixpkgs/0e38b80e89954d74990f056730ca713b6d95cdd6";
 
     home-manager = {
       url = "github:nix-community/home-manager";
