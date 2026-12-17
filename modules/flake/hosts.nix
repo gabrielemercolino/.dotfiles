@@ -117,7 +117,12 @@ in
         inherit (host) audio user localization;
         host = {
           inherit name;
-          inherit (host) system theme performance headless;
+          inherit (host)
+            system
+            theme
+            performance
+            headless
+            ;
         };
       };
 
