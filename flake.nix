@@ -91,22 +91,16 @@
       inputs.flake-parts.follows = "flake-parts";
     };
 
-    playit-nixos-module = {
-      url = "github:pedorich-n/playit-nixos-module";
-      inputs.flake-parts.follows = "flake-parts";
-    };
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
   };
 
   nixConfig = {
     extra-substituters = [
-      "https://playit-nixos-module.cachix.org"
       "https://cache.lantian.pub/lantian"
       "https://hyprland.cachix.org"
       "https://umbriel.cachix.org"
     ];
     extra-trusted-public-keys = [
-      "playit-nixos-module.cachix.org-1:22hBXWXBbd/7o1cOnh+p0hpFUVk9lPdRLX3p5YSfRz4="
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="

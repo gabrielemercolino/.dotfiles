@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ ... }:
 {
   hosts.home-server = {
     nixos =
@@ -64,10 +64,6 @@
               return polkit.Result.YES;
           });
         '';
-
-        imports = [
-          inputs.playit-nixos-module.nixosModules.default
-        ];
 
         sops.secrets = {
           "minecraft/playit/secret".path = "/var/lib/minecraft/playit.secret";
