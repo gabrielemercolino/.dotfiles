@@ -5,7 +5,7 @@
 <title>Home server</title>
 <link rel="stylesheet" href="/static/dashboard.css">
 <script type="module" src="/static/dashboard.js"></script>
-<header><h1>home-server</h1><span>{{ hostname }}</span></header>
+<header><h1>home-server</h1><span><a href="/">{{ hostname }}</a></span></header>
 <main aria-label="Servizi">
 {% for card in cards %}
 <fieldset class="{{ ('olive', 'aqua', 'orange', 'yellow') | random }}" data-widget="{{ card.widget }}" {% if card.detailFile %}data-detail="{{ card.id }}"{% endif %}>
@@ -27,7 +27,7 @@
 {% endfor %}
 </main>
 <p id="notice" role="status"></p>
-<footer aria-label="Informazioni di sistema"><strong>Sistema</strong>
+<footer aria-label="Informazioni di sistema"><strong><a href="/stats">Sistema</a></strong>
 {% for id, label in [('cpu','CPU'),('ram','RAM'),('temperature','Temp'),('/','/'),('/tank','/tank'),('uptime','Uptime')] %}
 <span class="metric">{{ label }} <b data-metric="{{ id }}">—</b></span>
 {% endfor %}

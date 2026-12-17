@@ -36,6 +36,7 @@
       settings = pkgs.writeText "dashboard.json" (
         builtins.toJSON {
           inherit (cfg) hostname port;
+          pool = cfg.zfsPool;
           cards = lib.sort (a: b: a.order < b.order) (
             lib.mapAttrsToList (id: value: value // { inherit id; }) cfg.cards
           );
@@ -46,6 +47,7 @@
       options.gab.dashboard = {
         hostname = mkOption { type = types.str; };
         port = field types.port 8082;
+        zfsPool = field types.str "tank";
         cards = field (types.attrsOf card) { };
       };
 
@@ -70,8 +72,14 @@
           description = "Home server dashboard";
           wantedBy = [ "multi-user.target" ];
           after = [ "sops-install-secrets.service" ];
-          path = [ pkgs.systemd ];
-          environment.DASHBOARD_CONFIG = settings;
+          path = [
+            pkgs.systemd
+            config.boot.zfs.package
+          ];
+          environment = {
+            DASHBOARD_CONFIG = settings;
+            LC_ALL = "C";
+          };
           serviceConfig = {
             User = "home-dashboard";
             ExecStart = "${python}/bin/python ${./.}/server.py";

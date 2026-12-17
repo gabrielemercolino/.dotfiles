@@ -7,6 +7,9 @@
   --aqua: #8ec07c;
   --yellow: #fabd2f;
   --orange: #fe8019;
+  --blue: #83a598;
+  --purple: #d3869b;
+  --red: #fb4934;
   font: 15px/1.45 ui-monospace, monospace;
   color: var(--fg);
   background: var(--bg);
@@ -16,6 +19,12 @@ body { margin: 0; padding: 0 clamp(12px, 3vw, 40px); min-height: 100dvh; display
 header, footer, .controls, a { display: flex; align-items: center }
 header { justify-content: space-between; border-bottom: 1px solid var(--line); padding: 16px 0; gap: .75rem }
 header span { color: var(--yellow); font-size: .9rem }
+header a { display: inline; min-height: 0; color: inherit; text-decoration: none }
+header a::after { content: none }
+header a:hover, header a:focus-visible { text-decoration: underline }
+footer a { display: inline; min-height: 0; gap: 0; color: inherit; text-decoration: none }
+footer a::after { content: none }
+footer a:hover, footer a:focus-visible { text-decoration: underline }
 h1 { margin: 0; font-size: 1.15rem }
 main { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem 1rem; padding: 1.3rem 0 }
 fieldset { position: relative; min-width: 0; margin: 0; padding: .35rem .85rem .65rem; border: 1px solid var(--line) }
@@ -48,3 +57,53 @@ footer strong { color: var(--bg); background: var(--yellow); padding: .12rem .5r
 .metric [data-metric="uptime"] { width: 11ch }
 @media (max-width: 850px) { main { grid-template-columns: repeat(2,minmax(0,1fr)) } }
 @media (max-width: 580px) { main { grid-template-columns: 1fr } button { min-height: 2.5rem } }
+.stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem 1rem }
+.stats .wide { grid-column: 1 / -1 }
+.badge { border: 1px solid currentColor; padding: .05rem .45rem; font-weight: bold; white-space: nowrap }
+.state { font-weight: bold }
+.ok { color: var(--aqua) }
+.warn { color: var(--yellow) }
+.bad { color: var(--orange) }
+.note.bad { color: var(--orange) }
+progress { width: 100%; height: .65rem; margin: .55rem 0 0; appearance: none; -webkit-appearance: none; border: 1px solid var(--line); background: transparent; display: block }
+progress::-webkit-progress-bar { background: transparent }
+progress::-webkit-progress-value { background: var(--accent) }
+progress::-moz-progress-bar { background: var(--accent) }
+.facts { display: flex; flex-wrap: wrap; gap: .35rem .5rem; margin: .5rem 0 0; padding: 0; font-size: .85rem }
+.facts div { border: 1px solid var(--line); padding: .12rem .45rem }
+.facts dt, .facts dd { display: inline; margin: 0 }
+.facts dt { color: var(--yellow) }
+.facts dd { margin-left: .35rem; font-variant-numeric: tabular-nums }
+.note { margin: .5rem 0 0; font-size: .85rem; overflow-wrap: anywhere }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums }
+.scroll { overflow-x: auto }
+.scroll table { min-width: 30rem }
+th { text-align: left; font-weight: normal; color: var(--yellow); padding: .25rem .9rem .25rem 0; border-bottom: 1px solid var(--line); white-space: nowrap }
+td { padding: .2rem .9rem .2rem 0; white-space: nowrap }
+th.num, td.num { text-align: right }
+th:last-child, td:last-child { padding-right: 0 }
+td.depth-1 { padding-left: 1.25rem }
+td.depth-2 { padding-left: 2.5rem }
+td.depth-3 { padding-left: 3.75rem }
+.dataset-bar { display: flex; height: .9rem; margin: .5rem 0 0; border: 1px solid var(--line); background: #3c3836 }
+.segment { display: block; flex-basis: 0; flex-shrink: 1; height: 100%; min-width: 0; background: var(--seg) }
+.segment:hover, .segment:focus-visible, .segment.active { filter: brightness(1.3) }
+.dataset-legend { list-style: none; margin: .55rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill,minmax(16rem,1fr)); gap: .4rem .5rem; font-size: .85rem }
+.dataset-legend li { display: grid; grid-template-columns: .7rem minmax(0,1fr) auto auto; gap: .45rem; align-items: center; border: 1px solid var(--line); padding: .25rem .55rem; cursor: default }
+.dataset-legend li:hover { border-color: var(--accent) }
+.dataset-legend li:hover .name { color: var(--yellow) }
+.chip { width: .7rem; height: .7rem; display: inline-block; background: var(--seg) }
+.dataset-legend .name { overflow-wrap: anywhere }
+.dataset-legend .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+.seg-0 { --seg: var(--aqua) }
+.seg-1 { --seg: var(--yellow) }
+.seg-2 { --seg: var(--orange) }
+.seg-3 { --seg: var(--olive) }
+.seg-4 { --seg: var(--blue) }
+.seg-5 { --seg: var(--purple) }
+.seg-6 { --seg: var(--red) }
+.seg-7 { --seg: #d79921 }
+.tip { position: absolute; z-index: 10; transform: translate(-50%,-100%); display: flex; gap: .5rem; white-space: nowrap; padding: .25rem .5rem; border: 1px solid var(--yellow); background: var(--bg); font-size: .8rem; pointer-events: none }
+.tip[hidden] { display: none }
+.tip strong { color: var(--yellow); font-weight: normal }
+@media (max-width: 700px) { .stats { grid-template-columns: 1fr } }

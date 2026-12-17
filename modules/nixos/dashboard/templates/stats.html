@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZFS · home server</title>
+<link rel="stylesheet" href="/static/dashboard.css">
+<script type="module" src="/static/stats.js"></script>
+<header><h1>ZFS</h1><span><a href="/">{{ hostname }}</a></span></header>
+<main class="stats" aria-label="Statistiche ZFS">
+<fieldset class="aqua">
+  <legend>Pool {{ pool }}</legend>
+  <progress id="pool-progress" max="100" value="0" aria-label="Capacità del pool"></progress>
+  <dl class="facts">
+    <div><dt>Stato</dt><dd><span class="state" id="pool-state">…</span></dd></div>
+    <div><dt>Usato</dt><dd id="pool-cap">—</dd></div>
+    <div><dt>Alloc</dt><dd id="pool-alloc">—</dd></div>
+    <div><dt>Free</dt><dd id="pool-free">—</dd></div>
+    <div><dt>Frag</dt><dd id="pool-frag">—</dd></div>
+    <div><dt>Dedup</dt><dd id="pool-dedup">—</dd></div>
+  </dl>
+  <p class="note" id="pool-scan" hidden></p>
+  <p class="note" id="pool-errors">—</p>
+</fieldset>
+<fieldset class="yellow">
+  <legend>ARC</legend>
+  <progress id="arc-progress" max="100" value="0" aria-label="ARC usata"></progress>
+  <dl class="facts">
+    <div><dt>Hit ratio</dt><dd id="arc-ratio">—</dd></div>
+    <div><dt>Size</dt><dd id="arc-size">—</dd></div>
+    <div><dt>Max</dt><dd id="arc-max">—</dd></div>
+    <div><dt>Hits</dt><dd id="arc-hits">—</dd></div>
+    <div><dt>Misses</dt><dd id="arc-misses">—</dd></div>
+  </dl>
+</fieldset>
+<fieldset class="olive wide">
+  <legend>Vdev</legend>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Nome</th><th>Stato</th><th class="num">Read</th><th class="num">Write</th><th class="num">CKSum</th></tr></thead>
+      <tbody id="vdev-rows"></tbody>
+    </table>
+  </div>
+</fieldset>
+<fieldset class="wide orange">
+  <legend>Dataset</legend>
+  <p class="note" id="dataset-summary">—</p>
+  <div class="dataset-bar" id="dataset-bar" role="group" aria-label="Spazio occupato dai dataset"></div>
+  <ul class="dataset-legend" id="dataset-legend"></ul>
+  <div class="tip" id="dataset-tip" role="tooltip" hidden></div>
+</fieldset>
+</main>
+<footer aria-label="Aggiornamento"><span>Aggiornato <b id="updated">—</b></span></footer>
+</html>
