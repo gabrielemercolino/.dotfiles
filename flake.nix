@@ -92,6 +92,14 @@
     };
 
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
+
+    steam-config-nix = {
+      url = "github:different-name/steam-config-nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+      };
+    };
   };
 
   nixConfig = {
