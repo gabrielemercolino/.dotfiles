@@ -19,10 +19,10 @@
         cfg = config.gab.gaming.steam;
 
         games = {
-          "230410" = "Warframe";
-          "504210" = "SHENZHEN I/O";
-          "1229490" = "ULTRAKILL";
-          "2464530" = "VOIN";
+          "230410".name = "Warframe";
+          "504210".name = "SHENZHEN I/O";
+          "1229490".name = "ULTRAKILL";
+          "2464530".name = "VOIN";
         };
 
         gameDefaults = {
@@ -34,6 +34,10 @@
             mangohud
           ];
         };
+
+        mkGame =
+          game:
+          gameDefaults // removeAttrs game [ "env" ] // { env = gameDefaults.env // (game.env or { }); };
       in
       {
         imports = [ inputs.steam-config-nix.nixosModules.default ];
@@ -69,7 +73,7 @@
                 enable = true;
                 defaultCompatTool = pkgs.proton-ge-bin;
                 displayRatesAsBits = false;
-                apps = games |> lib.mapAttrs (_: name: gameDefaults // { inherit name; });
+                apps = lib.mapAttrs (_: mkGame) games;
               };
             };
           };
