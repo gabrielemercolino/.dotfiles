@@ -21,6 +21,9 @@
             # first run is dropped.
             spacesForce = true;
 
+            # External links open in the current space, not a Little Zen window.
+            spaceRouting.defaultExternalRoute = "most-recent-space";
+
             spaces.main = {
               name = "Space";
               icon = "🌐";
