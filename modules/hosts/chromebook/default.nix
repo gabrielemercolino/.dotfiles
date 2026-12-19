@@ -117,20 +117,6 @@ in
 
         home.packages = with self.packages.${host.system}; [ cisco-packet-tracer ];
 
-        programs.git = {
-          enable = true;
-          settings.user = {
-            inherit (user) name email;
-          };
-        };
-
-        programs.jujutsu = {
-          enable = true;
-          settings.user = {
-            inherit (user) name email;
-          };
-        };
-
         sops.secrets = {
           "ssh/priv".path = "/home/${user.name}/.ssh/id_ed25519";
           "ssh/pub".path = "/home/${user.name}/.ssh/id_ed25519.pub";

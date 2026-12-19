@@ -95,20 +95,6 @@ in
           services
         ];
 
-        programs.git = {
-          enable = true;
-          settings.user = {
-            inherit (user) name email;
-          };
-        };
-
-        programs.jujutsu = {
-          enable = true;
-          settings.user = {
-            inherit (user) name email;
-          };
-        };
-
         programs.ghostty.enable = true;
 
         sops.secrets = {
