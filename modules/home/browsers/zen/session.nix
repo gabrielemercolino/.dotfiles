@@ -32,19 +32,13 @@
               pins.gmail = {
                 url = "https://mail.google.com/mail/u/0/#inbox";
                 title = "Gmail";
-                position = 4;
-              };
-
-              pins.discord = {
-                url = "https://discord.com/channels/@me";
-                title = "Discord";
-                position = 5;
+                position = 6;
               };
 
               pins.whatsapp = {
                 url = "https://web.whatsapp.com/";
                 title = "WhatsApp";
-                position = 6;
+                position = 7;
               };
             };
 
@@ -63,10 +57,24 @@
                 isEssential = true;
               };
 
+              gemini = {
+                url = "https://gemini.google.com/app";
+                title = "Gemini";
+                position = 3;
+                isEssential = true;
+              };
+
               deepseek = {
                 url = "https://chat.deepseek.com/";
                 title = "DeepSeek";
-                position = 3;
+                position = 4;
+                isEssential = true;
+              };
+
+              paseo = {
+                url = "http://localhost:6767/";
+                title = "Paseo";
+                position = 5;
                 isEssential = true;
               };
             };
