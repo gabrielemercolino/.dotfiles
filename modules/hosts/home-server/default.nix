@@ -109,12 +109,12 @@ in
             yazi.enable = true;
 
             pi.enable = true;
-            t3code.enable = true;
             a0lite.enable = true;
           };
 
           services = {
             resilio.enable = true;
+            paseo.enable = true;
           };
 
           shell = {

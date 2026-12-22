@@ -75,6 +75,7 @@ in
             docker.enable = true;
             tailscale.enable = true;
             syncthing.enable = true;
+            paseo.enable = true;
           };
 
           login.sddm.enable = true;
@@ -138,7 +139,6 @@ in
           cli = {
             yazi.enable = true;
             pi.enable = true;
-            t3code.enable = true;
             a0lite.enable = true;
           };
 

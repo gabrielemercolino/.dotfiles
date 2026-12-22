@@ -93,6 +93,11 @@
 
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
 
+    paseo = {
+      url = "github:getpaseo/paseo";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     steam-config-nix = {
       url = "github:different-name/steam-config-nix";
       inputs = {

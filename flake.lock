@@ -511,6 +511,26 @@
         "type": "github"
       }
     },
+    "paseo": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797944978,
+        "narHash": "sha256-8TMoBhJeAhGdHH5KdrEvQGcvjFr+WIH1u8qZUK5HRyM=",
+        "owner": "getpaseo",
+        "repo": "paseo",
+        "rev": "c4bd55fd689a9bcdd6e632c466d0da51c350bb88",
+        "type": "github"
+      },
+      "original": {
+        "owner": "getpaseo",
+        "repo": "paseo",
+        "type": "github"
+      }
+    },
     "preservation": {
       "locked": {
         "lastModified": 1792953443,
@@ -538,6 +558,7 @@
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nix-minecraft": "nix-minecraft",
         "nixpkgs": "nixpkgs_4",
+        "paseo": "paseo",
         "preservation": "preservation",
         "silentSDDM": "silentSDDM",
         "sops-nix": "sops-nix",
