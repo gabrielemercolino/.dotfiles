@@ -91,6 +91,8 @@
       inputs.flake-parts.follows = "flake-parts";
     };
 
+    tangled.url = "git+https://tangled.org/tangled.org/core";
+
     nix-minecraft.url = "github:Infinidoge/nix-minecraft";
 
     paseo = {

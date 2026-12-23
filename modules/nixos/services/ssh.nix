@@ -28,6 +28,10 @@
               ControlPath = "~/.ssh/master-%r@%n:%p";
               ControlPersist = "no";
             };
+            settings."tangled.ciruzzo.win" = {
+              IdentitiesOnly = "yes";
+              ProxyCommand = "${lib.getExe pkgs.cloudflared} access ssh --hostname tangled-ssh.ciruzzo.win";
+            };
             settings."git.ciruzzo.win" = {
               User = "forgejo";
               ProxyCommand = "${lib.getExe pkgs.cloudflared} access ssh --hostname %h";
