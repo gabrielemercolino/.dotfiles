@@ -19,7 +19,7 @@ in
 
     user = {
       name = "gabriele";
-      email = "ciruzzo032@noreply.codeberg.org";
+      email = "ciruzzo032@ciruzzo.win";
     };
 
     theme = "roathe-dark";
