@@ -62,6 +62,7 @@ in
             ssh.enable = true;
             direnv.enable = true;
             docker.enable = true;
+            paseo.enable = true;
 
             tailscale = {
               enable = true;
@@ -114,7 +115,6 @@ in
 
           services = {
             resilio.enable = true;
-            paseo.enable = true;
           };
 
           shell = {
