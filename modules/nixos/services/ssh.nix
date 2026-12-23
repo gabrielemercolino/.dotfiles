@@ -32,6 +32,10 @@
               IdentitiesOnly = "yes";
               ProxyCommand = "${lib.getExe pkgs.cloudflared} access ssh --hostname tangled-ssh.ciruzzo.win";
             };
+            settings."forgejo.ciruzzo.win" = {
+              User = "forgejo";
+              ProxyCommand = "${lib.getExe pkgs.cloudflared} access ssh --hostname git.ciruzzo.win";
+            };
             settings."git.ciruzzo.win" = {
               User = "forgejo";
               ProxyCommand = "${lib.getExe pkgs.cloudflared} access ssh --hostname %h";
