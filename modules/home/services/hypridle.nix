@@ -8,10 +8,8 @@
       let
         cfg = config.gab.services.hypridle;
 
-        # TODO: remove/clean this
-        # Both WMs can be enabled on a host; detect which compositor is running.
-        dpmsOff = ''if pgrep -x Hyprland >/dev/null; then hyprctl dispatch 'hl.dsp.dpms({ action = "disable" })'; else umbriel msg dpms-off; fi'';
-        dpmsOn = ''if pgrep -x Hyprland >/dev/null; then hyprctl dispatch 'hl.dsp.dpms({ action = "enable" })'; else umbriel msg dpms-on; fi'';
+        dpmsOff = "hyprctl dispatch 'hl.dsp.dpms({ action = \"disable\" })'";
+        dpmsOn = "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'";
       in
       {
         options.gab.services.hypridle = {

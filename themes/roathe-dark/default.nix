@@ -96,7 +96,6 @@ in
     {
       imports = with home; [
         hyprland
-        umbriel
       ];
 
       config = {
@@ -142,30 +141,6 @@ in
 
         programs = {
           ags-bar.settings.colors = palette;
-
-          umbriel.settings.colors = {
-            background = palette.base00;
-            text_primary = palette.base05;
-            text_muted = palette.base04;
-            accent_primary = palette.base0E;
-            accent_secondary = palette.base0A;
-            warning = palette.base09;
-            error = palette.base08;
-
-            border = {
-              focused = palette.base0A;
-              unfocused = palette.base02;
-            };
-
-            tab_bar = {
-              background = palette.base01;
-              text = palette.base04;
-              active = palette.base01;
-              active_text = palette.base08;
-              active_unfocused = palette.base01;
-              active_unfocused_text = palette.base04;
-            };
-          };
 
           rofi.theme =
             let

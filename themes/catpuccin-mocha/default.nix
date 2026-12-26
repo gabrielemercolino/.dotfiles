@@ -74,7 +74,6 @@ in
     {
       imports = with home; [
         hyprland
-        umbriel
       ];
 
       config = {

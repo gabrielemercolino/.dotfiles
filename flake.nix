@@ -45,8 +45,6 @@
       };
     };
 
-    umbriel.url = "github:noctalia-dev/umbriel/cachix";
-
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs = {
@@ -113,12 +111,10 @@
     extra-substituters = [
       "https://cache.lantian.pub/lantian"
       "https://hyprland.cachix.org"
-      "https://umbriel.cachix.org"
     ];
     extra-trusted-public-keys = [
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
-      "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
     ];
   };
 }
