@@ -124,7 +124,6 @@ in
 
         home.packages = with self.packages.${host.system}; [
           cisco-packet-tracer
-          quill
         ];
 
         sops.secrets = {
