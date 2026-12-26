@@ -28,7 +28,10 @@
           contact.email = user.email;
           xrpc = {
             trusted_proxy_header = "x-forwarded-for";
-            trusted_proxies = [ "127.0.0.1" "::1" ];
+            trusted_proxies = [
+              "127.0.0.1"
+              "::1"
+            ];
           };
         };
       };

@@ -9,7 +9,12 @@
     services.imports = [ self.modules.nixos.paseo ];
 
     paseo =
-      { config, pkgs, user, ... }:
+      {
+        config,
+        pkgs,
+        user,
+        ...
+      }:
       let
         cfg = config.gab.services.paseo;
       in
